@@ -1,0 +1,335 @@
+2025-08-05T10:31:27.589Z - Skipping USDT, not found on Bitget
+2025-08-05T10:31:27.595Z - Error: Error: Field 'chart_id' doesn't have a default value
+    at PromiseConnection.execute (/home/ubuntu/bitzup/extraFiles/node_modules/mysql2/lib/promise/connection.js:47:22)
+    at /home/ubuntu/bitzup/extraFiles/uploadBulkPairs.js:97:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2025-08-05T10:33:07.270Z - Skipping USDT, not found on Bitget
+2025-08-05T10:33:07.279Z - Error: Error: Out of range value for column 'current_price' at row 1
+    at PromiseConnection.execute (/home/ubuntu/bitzup/extraFiles/node_modules/mysql2/lib/promise/connection.js:47:22)
+    at /home/ubuntu/bitzup/extraFiles/uploadBulkPairs.js:97:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2025-08-05T10:34:47.917Z - Skipping USDT, not found on Bitget
+2025-08-05T10:34:47.924Z - Error: Error: Out of range value for column 'created_at' at row 1
+    at PromiseConnection.execute (/home/ubuntu/bitzup/extraFiles/node_modules/mysql2/lib/promise/connection.js:47:22)
+    at /home/ubuntu/bitzup/extraFiles/uploadBulkPairs.js:99:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2025-08-05T10:35:04.048Z - Skipping USDT, not found on Bitget
+2025-08-05T10:35:04.055Z - Error: Error: Field 'created_at' doesn't have a default value
+    at PromiseConnection.execute (/home/ubuntu/bitzup/extraFiles/node_modules/mysql2/lib/promise/connection.js:47:22)
+    at /home/ubuntu/bitzup/extraFiles/uploadBulkPairs.js:98:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2025-08-05T10:37:42.970Z - Skipping USDT, not found on Bitget
+2025-08-05T10:37:42.975Z - Inserted new pair: XLMUSDT
+2025-08-05T10:37:42.977Z - Inserted new pair: HYPEUSDT
+2025-08-05T10:37:42.979Z - Inserted new pair: USDEUSDT
+2025-08-05T10:37:42.980Z - Inserted new pair: DAIUSDT
+2025-08-05T10:37:42.982Z - Inserted new pair: BGBUSDT
+2025-08-05T10:37:42.983Z - Inserted new pair: CROUSDT
+2025-08-05T10:37:42.985Z - Inserted new pair: ENAUSDT
+2025-08-05T10:37:42.987Z - Inserted new pair: TAOUSDT
+2025-08-05T10:37:42.988Z - Inserted new pair: ONDOUSDT
+2025-08-05T10:37:42.989Z - Inserted new pair: PIUSDT
+2025-08-05T10:37:42.991Z - Inserted new pair: PENGUUSDT
+2025-08-05T10:37:42.992Z - Inserted new pair: KASUSDT
+2025-08-05T10:37:42.993Z - Inserted new pair: POLUSDT
+2025-08-05T10:37:42.995Z - Inserted new pair: WLDUSDT
+2025-08-05T10:37:42.996Z - Inserted new pair: IPUSDT
+2025-08-05T10:37:42.997Z - Inserted new pair: TRUMPUSDT
+2025-08-05T10:37:42.999Z - Inserted new pair: SKYUSDT
+2025-08-05T10:37:43.000Z - Inserted new pair: SEIUSDT
+2025-08-05T10:37:43.001Z - Inserted new pair: FILUSDT
+2025-08-05T10:37:43.002Z - Inserted new pair: XDCUSDT
+2025-08-05T10:37:43.004Z - Inserted new pair: FORMUSDT
+2025-08-05T10:37:43.005Z - Inserted new pair: JUPUSDT
+2025-08-05T10:37:43.006Z - Inserted new pair: QNTUSDT
+2025-08-05T10:37:43.007Z - Inserted new pair: INJUSDT
+2025-08-05T10:37:43.008Z - Inserted new pair: CRVUSDT
+2025-08-05T10:37:43.009Z - Inserted new pair: TIAUSDT
+2025-08-05T10:37:43.010Z - Inserted new pair: OPUSDT
+2025-08-05T10:37:43.012Z - Inserted new pair: CFXUSDT
+2025-08-05T10:37:43.013Z - Inserted new pair: FLOKIUSDT
+2025-08-05T10:37:43.014Z - Inserted new pair: PYUSDUSDT
+2025-08-05T10:37:43.015Z - Inserted new pair: GRTUSDT
+2025-08-05T10:37:43.016Z - Inserted new pair: IMXUSDT
+2025-08-05T10:37:43.018Z - Error: Error: Data too long for column 'pair_symbol' at row 1
+    at PromiseConnection.execute (/home/ubuntu/bitzup/extraFiles/node_modules/mysql2/lib/promise/connection.js:47:22)
+    at /home/ubuntu/bitzup/extraFiles/uploadBulkPairs.js:98:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2025-08-05T10:39:47.662Z - Skipping USDT, not found on Bitget
+2025-08-05T10:39:47.670Z - Inserted new pair: FARTCOINUSDT
+2025-08-05T10:39:47.673Z - Inserted new pair: ENSUSDT
+2025-08-05T10:39:47.674Z - Inserted new pair: PAXGUSDT
+2025-08-05T10:39:47.676Z - Inserted new pair: WIFUSDT
+2025-08-05T10:39:47.678Z - Inserted new pair: SUSDT
+2025-08-05T10:39:47.680Z - Inserted new pair: NEXOUSDT
+2025-08-05T10:39:47.681Z - Inserted new pair: LDOUSDT
+2025-08-05T10:39:47.683Z - Inserted new pair: XAUTUSDT
+2025-08-05T10:39:47.685Z - Inserted new pair: XTZUSDT
+2025-08-05T10:39:47.686Z - Inserted new pair: VIRTUALUSDT
+2025-08-05T10:39:47.687Z - Inserted new pair: AUSDT
+2025-08-05T10:39:47.689Z - Inserted new pair: JASMYUSDT
+2025-08-05T10:39:47.690Z - Inserted new pair: MUSDT
+2025-08-05T10:39:47.692Z - Inserted new pair: GALAUSDT
+2025-08-05T10:39:47.693Z - Inserted new pair: SANDUSDT
+2025-08-05T10:39:47.695Z - Inserted new pair: AEROUSDT
+2025-08-05T10:39:47.696Z - Inserted new pair: PYTHUSDT
+2025-08-05T10:39:47.698Z - Inserted new pair: BTTUSDT
+2025-08-05T10:39:47.699Z - Inserted new pair: JTOUSDT
+2025-08-05T10:39:47.704Z - Inserted new pair: RLUSDUSDT
+2025-08-05T10:39:47.707Z - Inserted new pair: ABUSDT
+2025-08-05T10:39:47.709Z - Inserted new pair: MORPHOUSDT
+2025-08-05T10:39:47.710Z - Inserted new pair: MANAUSDT
+2025-08-05T10:39:47.712Z - Inserted new pair: WALUSDT
+2025-08-05T10:39:47.714Z - Inserted new pair: BRETTUSDT
+2025-08-05T10:39:47.716Z - Inserted new pair: HNTUSDT
+2025-08-05T10:39:47.718Z - Inserted new pair: BSVUSDT
+2025-08-05T10:39:47.719Z - Inserted new pair: SYRUPUSDT
+2025-08-05T10:39:47.721Z - Inserted new pair: XCNUSDT
+2025-08-05T10:39:47.723Z - Inserted new pair: BUSDT
+2025-08-05T10:39:47.725Z - Inserted new pair: TUSDUSDT
+2025-08-05T10:39:47.728Z - Inserted new pair: COREUSDT
+2025-08-05T10:39:47.730Z - Inserted new pair: DEEPUSDT
+2025-08-05T10:39:47.732Z - Inserted new pair: ZBCNUSDT
+2025-08-05T10:39:47.735Z - Inserted new pair: MOGUSDT
+2025-08-05T10:39:47.737Z - Inserted new pair: NFTUSDT
+2025-08-05T10:39:47.739Z - Inserted new pair: STRKUSDT
+2025-08-05T10:39:47.742Z - Inserted new pair: RSRUSDT
+2025-08-05T10:39:47.744Z - Inserted new pair: SUPERUSDT
+2025-08-05T10:39:47.746Z - Inserted new pair: ETHFIUSDT
+2025-08-05T10:39:47.748Z - Inserted new pair: COMPUSDT
+2025-08-05T10:39:47.750Z - Inserted new pair: ARUSDT
+2025-08-05T10:39:47.752Z - Inserted new pair: APEUSDT
+2025-08-05T10:39:47.754Z - Inserted new pair: NEOUSDT
+2025-08-05T10:39:47.756Z - Inserted new pair: EGLDUSDT
+2025-08-05T10:39:47.759Z - Inserted new pair: CVXUSDT
+2025-08-05T10:39:47.760Z - Inserted new pair: SUNUSDT
+2025-08-05T10:39:47.762Z - Inserted new pair: AXSUSDT
+2025-08-05T10:39:47.765Z - Inserted new pair: ZKUSDT
+2025-08-05T10:39:47.767Z - Inserted new pair: CHZUSDT
+2025-08-05T10:39:47.768Z - Inserted new pair: WEMIXUSDT
+2025-08-05T10:39:47.770Z - Inserted new pair: EIGENUSDT
+2025-08-05T10:39:47.772Z - Inserted new pair: WUSDT
+2025-08-05T10:39:47.776Z - Inserted new pair: 1INCHUSDT
+2025-08-05T10:39:47.778Z - Inserted new pair: RONUSDT
+2025-08-05T10:39:47.779Z - Inserted new pair: MOVEUSDT
+2025-08-05T10:39:47.781Z - Inserted new pair: BEAMUSDT
+2025-08-05T10:39:47.782Z - Inserted new pair: ATHUSDT
+2025-08-05T10:39:47.784Z - Inserted new pair: JSTUSDT
+2025-08-05T10:39:47.786Z - Inserted new pair: GNOUSDT
+2025-08-05T10:39:47.787Z - Inserted new pair: TWTUSDT
+2025-08-05T10:39:47.788Z - Inserted new pair: TURBOUSDT
+2025-08-05T10:39:47.790Z - Inserted new pair: CTCUSDT
+2025-08-05T10:39:47.793Z - Inserted new pair: DOGUSDT
+2025-08-05T10:39:47.795Z - Inserted new pair: FTTUSDT
+2025-08-05T10:39:47.797Z - Inserted new pair: AMPUSDT
+2025-08-05T10:39:47.799Z - Inserted new pair: KAITOUSDT
+2025-08-05T10:39:47.802Z - Inserted new pair: IOTXUSDT
+2025-08-05T10:39:47.804Z - Inserted new pair: MEWUSDT
+2025-08-05T10:39:47.805Z - Inserted new pair: LPTUSDT
+2025-08-05T10:39:47.806Z - Inserted new pair: VELOUSDT
+2025-08-05T10:39:47.808Z - Inserted new pair: SAFEUSDT
+2025-08-05T10:39:47.809Z - Inserted new pair: CKBUSDT
+2025-08-05T10:39:47.810Z - Inserted new pair: MOCAUSDT
+2025-08-05T10:39:47.811Z - Inserted new pair: OMUSDT
+2025-08-05T10:39:47.813Z - Inserted new pair: GLMUSDT
+2025-08-05T10:39:47.815Z - Inserted new pair: SFPUSDT
+2025-08-05T10:39:47.816Z - Inserted new pair: ZROUSDT
+2025-08-05T10:39:47.818Z - Inserted new pair: PNUTUSDT
+2025-08-05T10:39:47.819Z - Inserted new pair: MINAUSDT
+2025-08-05T10:39:47.821Z - Inserted new pair: BERAUSDT
+2025-08-05T10:39:47.823Z - Inserted new pair: BATUSDT
+2025-08-05T10:39:47.824Z - Inserted new pair: QTUMUSDT
+2025-08-05T10:39:47.826Z - Inserted new pair: NOTUSDT
+2025-08-05T10:39:47.827Z - Inserted new pair: TRACUSDT
+2025-08-05T10:39:47.830Z - Inserted new pair: BABYDOGEUSDT
+2025-08-05T10:39:47.831Z - Inserted new pair: CHEEMSUSDT
+2025-08-05T10:39:47.834Z - Inserted new pair: SUSHIUSDT
+2025-08-05T10:39:47.836Z - Inserted new pair: ZILUSDT
+2025-08-05T10:39:47.837Z - Inserted new pair: RVNUSDT
+2025-08-05T10:39:47.840Z - Inserted new pair: MXUSDT
+2025-08-05T10:39:47.842Z - Inserted new pair: BLURUSDT
+2025-08-05T10:39:47.843Z - Inserted new pair: ZRXUSDT
+2025-08-05T10:39:47.845Z - Inserted new pair: SNXUSDT
+2025-08-05T10:39:47.847Z - Inserted new pair: ZORAUSDT
+2025-08-05T10:39:47.848Z - Inserted new pair: ACHUSDT
+2025-08-05T10:39:47.850Z - Inserted new pair: FTNUSDT
+2025-08-05T10:39:47.851Z - Inserted new pair: TELUSDT
+2025-08-05T10:39:47.853Z - Inserted new pair: SAROSUSDT
+2025-08-05T10:39:47.854Z - Inserted new pair: QUBICUSDT
+2025-08-05T10:39:47.857Z - Inserted new pair: UPCUSDT
+2025-08-05T10:39:47.858Z - Inserted new pair: SNEKUSDT
+2025-08-05T10:39:47.860Z - Inserted new pair: GOMININGUSDT
+2025-08-05T10:39:47.861Z - Inserted new pair: NPCUSDT
+2025-08-05T10:39:47.865Z - Inserted new pair: GASUSDT
+2025-08-05T10:39:47.866Z - Inserted new pair: ORDIUSDT
+2025-08-05T10:39:47.868Z - Inserted new pair: ASTRUSDT
+2025-08-05T10:39:47.869Z - Inserted new pair: ALEUSDT
+2025-08-05T10:39:47.871Z - Inserted new pair: PLUMEUSDT
+2025-08-05T10:39:47.872Z - Inserted new pair: ROSEUSDT
+2025-08-05T10:39:47.874Z - Inserted new pair: ZETAUSDT
+2025-08-05T10:39:47.875Z - Inserted new pair: SAHARAUSDT
+2025-08-05T10:39:47.877Z - Inserted new pair: DRIFTUSDT
+2025-08-05T10:39:47.878Z - Inserted new pair: CELOUSDT
+2025-08-05T10:39:47.880Z - Inserted new pair: MELANIAUSDT
+2025-08-05T10:39:47.882Z - Inserted new pair: WILDUSDT
+2025-08-05T10:39:47.884Z - Inserted new pair: YFIUSDT
+2025-08-05T10:39:47.885Z - Inserted new pair: IDUSDT
+2025-08-05T10:39:47.887Z - Inserted new pair: COWUSDT
+2025-08-05T10:39:47.889Z - Inserted new pair: VTHOUSDT
+2025-08-05T10:39:47.890Z - Inserted new pair: NXPCUSDT
+2025-08-05T10:39:47.892Z - Inserted new pair: LAYERUSDT
+2025-08-05T10:39:47.893Z - Inserted new pair: ETHWUSDT
+2025-08-05T10:39:47.896Z - Inserted new pair: TUSDT
+2025-08-05T10:39:47.897Z - Inserted new pair: GRASSUSDT
+2025-08-05T10:39:47.898Z - Inserted new pair: NEIROUSDT
+2025-08-05T10:39:47.900Z - Inserted new pair: HOTUSDT
+2025-08-05T10:39:47.901Z - Inserted new pair: ELFUSDT
+2025-08-05T10:39:47.903Z - Inserted new pair: MOODENGUSDT
+2025-08-05T10:39:47.904Z - Inserted new pair: UXLINKUSDT
+2025-08-05T10:39:47.906Z - Inserted new pair: ONEUSDT
+2025-08-05T10:39:47.907Z - Inserted new pair: PROMUSDT
+2025-08-05T10:39:47.908Z - Inserted new pair: SOLOUSDT
+2025-08-05T10:39:47.910Z - Inserted new pair: BABYUSDT
+2025-08-05T10:39:47.911Z - Inserted new pair: RPLUSDT
+2025-08-05T10:39:47.913Z - Inserted new pair: CSPRUSDT
+2025-08-05T10:39:47.914Z - Inserted new pair: ERAUSDT
+2025-08-05T10:39:47.916Z - Inserted new pair: XPRUSDT
+2025-08-05T10:39:47.917Z - Inserted new pair: ICXUSDT
+2025-08-05T10:39:47.918Z - Inserted new pair: DEUSDUSDT
+2025-08-05T10:39:47.920Z - Inserted new pair: ZENUSDT
+2025-08-05T10:39:47.922Z - Inserted new pair: AI16ZUSDT
+2025-08-05T10:39:47.923Z - Inserted new pair: POLYXUSDT
+2025-08-05T10:39:47.924Z - Inserted new pair: KDAUSDT
+2025-08-05T10:39:47.926Z - Inserted new pair: WOOUSDT
+2025-08-05T10:39:47.927Z - Inserted new pair: ALCHUSDT
+2025-08-05T10:39:47.929Z - Inserted new pair: SNTUSDT
+2025-08-05T10:39:47.930Z - Inserted new pair: GMTUSDT
+2025-08-05T10:39:47.932Z - Inserted new pair: ENJUSDT
+2025-08-05T10:39:47.933Z - Inserted new pair: GMXUSDT
+2025-08-05T10:39:47.935Z - Inserted new pair: BLASTUSDT
+2025-08-05T10:39:47.937Z - Inserted new pair: ZIGUSDT
+2025-08-05T10:39:47.939Z - Inserted new pair: ORCAUSDT
+2025-08-05T10:39:47.942Z - Inserted new pair: VANAUSDT
+2025-08-05T10:39:47.946Z - Inserted new pair: WAVESUSDT
+2025-08-05T10:39:47.947Z - Inserted new pair: BOMEUSDT
+2025-08-05T10:39:47.949Z - Inserted new pair: KMNOUSDT
+2025-08-05T10:39:47.951Z - Inserted new pair: OSMOUSDT
+2025-08-05T10:39:47.953Z - Inserted new pair: MASKUSDT
+2025-08-05T10:39:47.958Z - Inserted new pair: SXTUSDT
+2025-08-05T10:39:47.965Z - Inserted new pair: ONTUSDT
+2025-08-05T10:39:47.978Z - Inserted new pair: COTIUSDT
+2025-08-05T10:39:47.980Z - Inserted new pair: GUSDT
+2025-08-05T10:39:47.982Z - Inserted new pair: SKLUSDT
+2025-08-05T10:39:47.984Z - Inserted new pair: SXPUSDT
+2025-08-05T10:39:47.986Z - Inserted new pair: AIXBTUSDT
+2025-08-05T10:39:47.988Z - Inserted new pair: BIGTIMEUSDT
+2025-08-05T10:39:47.989Z - Inserted new pair: MEUSDT
+2025-08-05T10:39:47.998Z - Error: Error: Duplicate entry 'NEIROUSDT' for key 'pair_symbol'
+    at PromiseConnection.execute (/home/ubuntu/bitzup/extraFiles/node_modules/mysql2/lib/promise/connection.js:47:22)
+    at /home/ubuntu/bitzup/extraFiles/uploadBulkPairs.js:98:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2025-08-05T10:42:36.768Z - Skipping USDT, not found on Bitget
+2025-08-05T10:42:36.776Z - Inserted new pair: CPOOLUSDT
+2025-08-05T10:42:36.777Z - Inserted new pair: LRCUSDT
+2025-08-05T10:42:36.779Z - Inserted new pair: SSVUSDT
+2025-08-05T10:42:36.780Z - Inserted new pair: IOUSDT
+2025-08-05T10:42:36.783Z - Inserted new pair: STORJUSDT
+2025-08-05T10:42:36.785Z - Inserted new pair: UMAUSDT
+2025-08-05T10:42:36.787Z - Inserted new pair: BANDUSDT
+2025-08-05T10:42:36.789Z - Inserted new pair: SPKUSDT
+2025-08-05T10:42:36.790Z - Inserted new pair: CROSSUSDT
+2025-08-05T10:42:36.792Z - Inserted new pair: HIVEUSDT
+2025-08-05T10:42:36.794Z - Inserted new pair: KUBUSDT
+2025-08-05T10:42:36.795Z - Inserted new pair: METISUSDT
+2025-08-05T10:42:36.797Z - Inserted new pair: PIXELUSDT
+2025-08-05T10:42:36.798Z - Inserted new pair: BIOUSDT
+2025-08-05T10:42:36.800Z - Inserted new pair: AWEUSDT
+2025-08-05T10:42:36.801Z - Inserted new pair: BICOUSDT
+2025-08-05T10:42:36.802Z - Inserted new pair: IOSTUSDT
+2025-08-05T10:42:36.804Z - Inserted new pair: TRBUSDT
+2025-08-05T10:42:36.805Z - Inserted new pair: FIDAUSDT
+2025-08-05T10:42:36.806Z - Inserted new pair: GOATUSDT
+2025-08-05T10:42:36.807Z - Inserted new pair: ACXUSDT
+2025-08-05T10:42:36.808Z - Inserted new pair: BANANAUSDT
+2025-08-05T10:42:36.810Z - Inserted new pair: HOMEUSDT
+2025-08-05T10:42:36.811Z - Inserted new pair: POWRUSDT
+2025-08-05T10:42:36.812Z - Inserted new pair: STRAXUSDT
+2025-08-05T10:42:36.813Z - Inserted new pair: PEOPLEUSDT
+2025-08-05T10:42:36.814Z - Inserted new pair: CVCUSDT
+2025-08-05T10:42:36.815Z - Inserted new pair: ANIMEUSDT
+2025-08-05T10:42:36.816Z - Inserted new pair: WAXPUSDT
+2025-08-05T10:42:36.817Z - Inserted new pair: BITCOINUSDT
+2025-08-05T10:42:36.818Z - Inserted new pair: PCIUSDT
+2025-08-05T10:42:36.820Z - Inserted new pair: LQTYUSDT
+2025-08-05T10:42:36.821Z - Inserted new pair: EGL1USDT
+2025-08-05T10:42:36.822Z - Inserted new pair: APUUSDT
+2025-08-05T10:42:36.823Z - Inserted new pair: MANTAUSDT
+2025-08-05T10:42:36.824Z - Inserted new pair: CETUSUSDT
+2025-08-05T10:42:36.825Z - Inserted new pair: FLUXUSDT
+2025-08-05T10:42:36.827Z - Inserted new pair: AEVOUSDT
+2025-08-05T10:42:36.828Z - Inserted new pair: COOKIEUSDT
+2025-08-05T10:42:36.829Z - Inserted new pair: ACTUSDT
+2025-08-05T10:42:36.830Z - Inserted new pair: SIGNUSDT
+2025-08-05T10:42:36.831Z - Inserted new pair: DYMUSDT
+2025-08-05T10:42:36.832Z - Inserted new pair: ARKUSDT
+2025-08-05T10:42:36.833Z - Inserted new pair: XAIUSDT
+2025-08-05T10:42:36.834Z - Inserted new pair: YGGUSDT
+2025-08-05T10:42:36.835Z - Inserted new pair: CARVUSDT
+2025-08-05T10:42:36.837Z - Inserted new pair: LAUNCHCOINUSDT
+2025-08-05T10:42:36.838Z - Inserted new pair: USUALUSDT
+2025-08-05T10:42:36.839Z - Inserted new pair: BALUSDT
+2025-08-05T10:42:36.840Z - Inserted new pair: BNTUSDT
+2025-08-05T10:42:36.841Z - Inserted new pair: LSKUSDT
+2025-08-05T10:42:36.843Z - Inserted new pair: PHAUSDT
+2025-08-05T10:42:36.844Z - Inserted new pair: SATSUSDT
+2025-08-05T10:42:36.845Z - Inserted new pair: AUDIOUSDT
+2025-08-05T10:42:36.846Z - Inserted new pair: BGSCUSDT
+2025-08-05T10:42:36.847Z - Inserted new pair: KNCUSDT
+2025-08-05T10:42:36.848Z - Inserted new pair: IQUSDT
+2025-08-05T10:42:36.850Z - Inserted new pair: ILVUSDT
+2025-08-05T10:42:36.851Z - Inserted new pair: PUNDIXUSDT
+2025-08-05T10:42:36.853Z - Inserted new pair: POKTUSDT
+2025-08-05T10:42:36.854Z - Inserted new pair: SPELLUSDT
+2025-08-05T10:42:36.856Z - Inserted new pair: CGPTUSDT
+2025-08-05T10:42:36.857Z - Inserted new pair: VINEUSDT
+2025-08-05T10:42:36.858Z - Inserted new pair: CHRUSDT
+2025-08-05T10:42:36.860Z - Inserted new pair: ORBSUSDT
+2025-08-05T10:42:36.862Z - Inserted new pair: USTCUSDT
+2025-08-05T10:42:36.864Z - Inserted new pair: CYBERUSDT
+2025-08-05T10:42:36.865Z - Inserted new pair: NEWTUSDT
+2025-08-05T10:42:36.866Z - Inserted new pair: TAGUSDT
+2025-08-05T10:42:36.868Z - Inserted new pair: MERLUSDT
+2025-08-05T10:42:36.870Z - Inserted new pair: ZRCUSDT
+2025-08-05T10:42:36.871Z - Inserted new pair: TREEUSDT
+2025-08-05T10:42:36.873Z - Inserted new pair: ONGUSDT
+2025-08-05T10:42:36.875Z - Inserted new pair: DOGSUSDT
+2025-08-05T10:42:36.877Z - Inserted new pair: DENTUSDT
+2025-08-05T10:42:36.878Z - Inserted new pair: BANANAS31USDT
+2025-08-05T10:42:36.880Z - Inserted new pair: RLCUSDT
+2025-08-05T10:42:36.881Z - Inserted new pair: SAGAUSDT
+2025-08-05T10:42:36.883Z - Inserted new pair: HYPERUSDT
+2025-08-05T10:42:36.884Z - Inserted new pair: HUSDT
+2025-08-05T10:42:36.886Z - Inserted new pair: PEAQUSDT
+2025-08-05T10:42:36.888Z - Inserted new pair: BANUSDT
+2025-08-05T10:42:36.890Z - Inserted new pair: BBUSDT
+2025-08-05T10:42:36.891Z - Inserted new pair: GLMRUSDT
+2025-08-05T10:42:36.893Z - Inserted new pair: PONKEUSDT
+2025-08-05T10:42:36.895Z - Inserted new pair: INITUSDT
+2025-08-05T10:42:36.896Z - Inserted new pair: SKYAIUSDT
+2025-08-05T10:42:36.898Z - Inserted new pair: PONDUSDT
+2025-08-05T10:42:36.899Z - Inserted new pair: AVAILUSDT
+2025-08-05T10:42:36.901Z - Inserted new pair: LAUSDT
+2025-08-05T10:42:36.902Z - Inserted new pair: COREUMUSDT
+2025-08-05T10:42:36.903Z - Inserted new pair: 0X0USDT
+2025-08-05T10:42:36.904Z - Inserted new pair: SLPUSDT
+2025-08-05T10:42:36.905Z - Inserted new pair: NMRUSDT
+2025-08-05T10:42:36.907Z - Inserted new pair: MTLUSDT
+2025-08-05T10:42:36.908Z - Inserted new pair: SOLVUSDT
+2025-08-05T10:42:36.909Z - Inserted new pair: JOEUSDT
+2025-08-05T10:42:36.910Z - Inserted new pair: AUCTIONUSDT
+2025-08-05T10:42:36.912Z - Inserted new pair: ELONUSDT
+2025-08-05T10:42:36.913Z - Inserted new pair: API3USDT
+2025-08-05T10:42:36.914Z - Inserted new pair: VANRYUSDT
+2025-08-05T10:42:36.915Z - Inserted new pair: LISTAUSDT
+2025-08-05T10:42:36.916Z - Inserted new pair: MOVRUSDT
+2025-08-05T10:42:44.980Z - Skipping USDT, not found on Bitget

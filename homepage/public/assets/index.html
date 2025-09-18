@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BitZup</title>
+  <!--=====FAB ICON=======-->
+  <link rel="shortcut icon" href=" img/logo/favicon.png" type="image/x-icon">
+  <!--=====CSS=======-->
+  <link rel="stylesheet" href=" css/bootstrap.min.css">
+  <link rel="stylesheet" href=" css/fontawesome.css">
+  <link rel="stylesheet" href=" css/magnific-popup.css">
+  <link rel="stylesheet" href=" css/nice-select.css">
+  <link rel="stylesheet" href=" css/slick-slider.css">
+  <link rel="stylesheet" href=" css/owl.carousel.min.css">
+  <link rel="stylesheet" href=" css/aos.css">
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href=" css/mobile-menu.css">
+  <link rel="stylesheet" href=" css/main.css">
+  <!--=====JQUERY=======-->
+  <script src=" js/jquery-3-7-1.min.js"></script>
+</head>
+
+<body class="body">
+
+  <!-- Preloader Start -->
+  <div class="preloader">
+    <div class="loading-container">
+      <div class="loading"></div>
+      <div id="loading-icon"><img src=" img/logo/preloader-logo.png" alt=""></div>
+    </div>
+  </div>
+  <!-- Preloader End -->
+
+  <!--=====progress END=======-->
+  <div class="paginacontainer">
+    <div class="progress-wrap">
+      <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+      </svg>
+    </div>
+  </div>
+  <!--=====progress END=======-->
+
+  <!--=====HEADER START=======-->
+  <header>
+    <div class="header-area header-area1 header-area-all d-none d-lg-block" id="header">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="header-elements">
+              <div class="site-logo">
+                <a href="/assets/index">
+                  <img src=" img/logo/logo.png" alt="">
+                </a>
+              </div>
+              <div class="main-menu-ex main-menu-ex1">
+                <ul>
+                  <li><a href="/assets/index">Home</a></li>
+                  <li><a href="/assets/about">About Us</a></li>
+                  <li><a href="/assets/contact">Contact</a></li>
+                </ul>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!--=====HEADER END=======-->
+
+
+
+  <!--=====HERO AREA START=======-->
+  <div class="hero-area1" style="background-image: url( img/bg/hero1-bg.png);">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-5">
+          <div class="main-heading">
+            <span class="span" data-aos="fade-right" data-aos-duration="800">Grow From Retail to Whale with
+              BitZup</span>
+            <h1>Trade Crypto Smart. Grow Big. Stay Secure</h1>
+            <div class="space16"></div>
+            <p data-aos="fade-right" data-aos-duration="1000">At BitZup, we help everyday investors unlock serious gains
+              while keeping their assets safe. Trade faster, hold stronger — your journey to becoming a whale starts
+              now.</p>
+            <div class="button" style="margin-top: 30px;">
+              <a href="https://play.google.com/store/apps/details?id=com.bitzup" target="_blank"
+                class="theme-btn1 btn btn--ripple ripple">
+                Claim $125 Now <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+            <div class="subscribe-form">
+
+
+              <div id="responseMessage" style="margin-top: 10px; font-weight: bold;"></div>
+              <div class="pay-option" data-aos="fade-right" data-aos-duration="1400">
+                <ul>
+                  <li class="text">Buy Crypto With:</li>
+                  <li><a href="#"><img src="/assets/img/icons/bank1.svg" alt=""></a></li>
+                  <li><a href="#"><img src="/assets/img/icons/bank2.svg" alt=""></a></li>
+                  <li><a href="#"><img src="/assets/img/icons/bank3.svg" alt=""></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="hero1-images">
+            <div class="mobile-all-imges">
+              <div class="mobile-image1 reveal">
+                <img src=" img/hero/hero1-mobile1.png" alt="">
+              </div>
+              <div class="mobile-image2 animate1">
+                <img src=" img/hero/hero1-mobile2.png" alt="">
+              </div>
+              <div class="mobile-image3 animate3">
+                <img src=" img/hero/hero1-mobile3.png" alt="">
+              </div>
+            </div>
+
+            <div class="main-images">
+              <div class="main-img2 reveal">
+                <img src=" img/hero/hero1-main.png" alt="">
+              </div>
+              <div class="app-btn1">
+                <a href="https://play.google.com/store/apps/details?id=com.bitzup" target="_blank"><img
+                    src=" img/hero/app1.png" alt=""></a>
+              </div>
+              <div class="app-btn2">
+                <a href="https://apps.apple.com/app/bitzup/id6749609757" target="_blank"><img src=" img/hero/app2.png" alt=""></a>
+              </div>
+              <div class="qr-code">
+                <img src=" img/hero/qr.png" alt="" width="120px">
+              </div>
+              <div class="shape animate1">
+                <img src=" img/shapes/arrow.png" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--=====HERO AREA END=======-->
+
+  <script>
+    document.getElementById('emailForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const emailInput = document.getElementById('userEmail');
+      const email = emailInput.value.trim();
+      const messageBox = document.getElementById('responseMessage');
+
+      if (!email) {
+        messageBox.textContent = 'Please enter your email.';
+        messageBox.style.color = 'red';
+        return;
+      }
+
+      try {
+        const res = await fetch('https://bitzup.com/onboarding/user/claim-bonus-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+
+        const result = await res.json();
+        if (res.ok) {
+          messageBox.textContent = result.message || 'Email sent successfully!';
+          messageBox.style.color = 'green';
+          emailInput.value = '';
+        } else {
+          messageBox.textContent = result.error || 'Something went wrong.';
+          messageBox.style.color = 'red';
+        }
+      } catch (err) {
+        console.error(err);
+        messageBox.textContent = 'Network error or server not responding.';
+        messageBox.style.color = 'red';
+      }
+    });
+  </script>
+
+  <!--=====ABOUT AREA START=======-->
+  <div class="about1 sp">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <div class="about1-images">
+            <div class="image1">
+              <img src=" img/bg/about1-shape-bg.png" alt="">
+            </div>
+            <div class="image2">
+              <img src=" img/shapes/about1-shape.png" alt="">
+            </div>
+            <div class="image3 animate1">
+              <img src=" img/about/about1-img1.png" alt="">
+            </div>
+            <div class="image4 animate4" data-aos="fade-up" data-aos-duration="800">
+              <img src=" img/about/about1-img2.png" alt="">
+            </div>
+            <div class="image5 animate3" data-aos="fade-up" data-aos-duration="1000">
+              <img src=" img/about/about1-img3.png" alt="">
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="heading1">
+            <span class="span" data-aos="fade-left" data-aos-duration="800">Why Choose BitZup</span>
+            <h2 class="text-anime-style-3">Where Smart Investors Become Crypto Whales</h2>
+            <div class="space16"></div>
+            <p data-aos="fade-left" data-aos-duration="800">BitZup is built for everyday investors who want more. We
+              give you a secure, easy-to-use trading experience backed by powerful tools and real liquidity — so you can
+              trade with confidence and grow your holdings like a pro.</p>
+            <div class="" data-aos="fade-left" data-aos-duration="1000">
+              <div class="icon-box">
+                <div class="">
+                  <div class="icon">
+                    <img src=" img/icons/about1-icon1.svg" alt="">
+                  </div>
+                </div>
+                <div class="heading1">
+                  <h5><a href="#">Real Liquidity, Real Results</a></h5>
+                  <p>Never get stuck with empty order books. BitZup offers deep liquidity, tight spreads, and fair
+                    prices — so you always trade at your advantage.</p>
+                </div>
+              </div>
+            </div>
+            <div data-aos="fade-left" data-aos-duration="1200">
+              <div class="icon-box">
+                <div>
+                  <div class="icon">
+                    <img src=" img/icons/about1-icon2.svg" alt="">
+                  </div>
+                </div>
+                <div class="heading1">
+                  <h5><a href="#">Beginner-Friendly, Pro-Ready</a></h5>
+                  <p>Whether you’re just starting out or scaling up your holdings, BitZup gives you tools that grow with
+                    you — simple to use, powerful to master.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--=====ABOUT AREA END=======-->
+
+  <!--=====FACT AREA START=======-->
+
+  <!-- <div class="fact sp" style="background-image: url( img/bg/fact1-bg.png);">
+            <div class="container face-contact">
+              <div class="row">
+                <div class="col-lg-10 m-auto">
+                  <div class="heading1 text-center">
+                    <span class="span" data-aos="zoom-in-left" data-aos-duration="700">Your crypto is in good company</span>
+                    <h2 class="text-anime-style-3">Backed by billions in volume and millions of investors. </h2>
+                  </div>
+
+                  <div class="space60"></div>
+                  <div class="boxs-area" data-aos="zoom-in-up" data-aos-duration="900">
+                        <div class="single-box">
+                          <p><img src=" img/icons/fact-icon1.svg" alt=""> Total Traded Volume</p>
+                          <h3><span class="counter">10</span>B+</h3>
+                        </div>
+                        <div class="single-box">
+                          <p><img src=" img/icons/fact-icon2.svg" alt=""> Digital Assets AUM</p>
+                          <h3><span class="counter">100</span>M+</h3>
+                        </div>
+                        <div class="single-box no">
+                          <p><img src=" img/icons/fact-icon3.svg" alt=""> Happy Users</p>
+                          <h3><span class="counter">20</span>M+</h3>
+                        </div>
+                        
+                        <img class="box-shape1 animate3" src=" img/shapes/footer-shape2.png" alt="">
+                        <img class="box-shape2" src=" img/shapes/footer-shape5.png" alt="">
+                        <img class="box-shape3 animate1" src=" img/shapes/footer-shape5.png" alt="">
+                  </div>
+                </div>
+              </div>
+              <img class="shape1 animate3" src=" img/shapes/footer-shape4.png" alt="">
+              <img class="shape2 animate4" src=" img/shapes/footer-shape1.png" alt="">
+            </div>
+          </div> -->
+
+  <!--=====FACT AREA END=======-->
+
+
+
+
+  <!--===== BUY & SELL AREA START =======-->
+
+  <div class="buy-sell sp" style="background-image: url( img/bg/cta1-bg.png); margin-bottom: 100px;">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 m-auto text-center">
+          <div class="heading1-w">
+            <span class="span" data-aos="zoom-in-left" data-aos-duration="700">Buy and Sell BITCOIN</span>
+            <h2 class="text-anime-style-3">The Simple Way to Buy & Sell Crypto — Anytime, Anywhere</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="buy-sell-bottom">
+    <div class="container">
+      <div class="bg">
+        <div class="row align-items-center">
+          <div class="col-lg-3">
+            <div class="box-area-all" data-aos="flip-right" data-aos-duration="900">
+              <div class="icon">
+                <img src=" img/icons/service1-icon1.svg" alt="">
+              </div>
+              <div class="single-box heading1">
+                <h5><a href="#">Instant Deposits & Withdrawals</a></h5>
+                <div class="space10"></div>
+                <p>Deposity & withdraw your crypto whenever you want — fast, easy, and hassle-free.</p>
+              </div>
+            </div>
+
+            <div class="space50"></div>
+            <div class="box-area-all box-area-all2" data-aos="flip-right" data-aos-duration="900">
+              <div class="icon">
+                <img src=" img/icons/service1-icon2.svg" alt="">
+              </div>
+              <div class="single-box heading1">
+                <h5><a href="#">Diversify Like a Whale</a></h5>
+                <div class="space10"></div>
+                <p>Access dozens of coins to grow your portfolio your way — all with top-tier security.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-lg-6">
+            <div class="service1-main-images" data-aos="zoom-out" data-aos-duration="900">
+              <div class="image1">
+                <img src=" img/service/service1-main-img.png" alt="">
+              </div>
+
+              <div class="image2 animate1">
+                <img src=" img/service/service1-img-shape1.png" alt="">
+              </div>
+
+              <div class="image3 animate3">
+                <img src=" img/service/service1-img-shape2.png" alt="">
+              </div>
+
+              <div class="shape1">
+                <img src=" img/shapes/service1-shape1.png" alt="">
+              </div>
+
+              <div class="shape2">
+                <img src=" img/shapes/service1-shape2.png" alt="">
+              </div>
+
+              <div class="shape3">
+                <img src=" img/shapes/service1-shape3.png" alt="">
+              </div>
+
+              <div class="shape4">
+                <img src=" img/shapes/service1-shape4.png" alt="">
+              </div>
+
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="box-area-all box-area-all3" data-aos="flip-right" data-aos-duration="900">
+              <div class="icon">
+                <img src=" img/icons/service1-icon3.svg" alt="">
+              </div>
+              <div class="single-box heading1">
+                <h5><a href="#">Safe and Secure</a></h5>
+                <div class="space10"></div>
+                <p>Your assets stay safe. BitZup is your trusted partner for secure crypto trading, 24/7.</p>
+              </div>
+            </div>
+
+            <div class="space50"></div>
+            <div class="box-area-all box-area-all4" data-aos="flip-right" data-aos-duration="900">
+              <div class="icon">
+                <img src=" img/icons/service1-icon4.svg" alt="">
+              </div>
+              <div class="single-box heading1">
+                <h5><a href="#">Low Fees, More Gains</a></h5>
+                <div class="space10"></div>
+                <p>Keep more of what you earn with our competitive fees — every trade helps you grow bigger, faster.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="space100"></div>
+  <!--===== BUY & SELL AREA END =======-->
+
+  <!--===== WORK AREA START =======-->
+
+  <div class="work1 sp">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 m-auto text-center">
+          <div class="heading1">
+            <span class="span" data-aos="zoom-in-left" data-aos-duration="700">how it works</span>
+            <h2 class="text-anime-style-3">Buy Bitcoin In 3 Steps</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="space30"></div>
+      <div class="row work-top">
+        <div class="col-lg-4 col-md-6">
+          <div class="work-box-area" data-aos="zoom-in-up" data-aos-duration="800" data-aos-offset="100">
+            <span>1</span>
+            <div class="space50"></div>
+            <div class="work-box">
+              <div class="heading1">
+                <h5><a href="#">Create Your BitZup Account</a></h5>
+                <div class="space16"></div>
+                <p>Sign up in minutes and secure your account with top-tier protection.</p>
+              </div>
+              <div class="image">
+                <img src=" img/work/work1-img1.png" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="work-box-area active" data-aos="zoom-in-up" data-aos-duration="1000">
+            <span>2</span>
+            <div class="space50"></div>
+            <div class="work-box">
+              <div class="heading1">
+                <h5><a href="#">Deposit Or Buy Crypto</a></h5>
+                <div class="space16"></div>
+                <p>Fund your wallet, explore coins, and start building your portfolio.</p>
+              </div>
+              <div class="image">
+                <img src=" img/work/work1-img2.png" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="work-box-area" data-aos="zoom-in-up" data-aos-duration="1200">
+            <span>3</span>
+            <div class="space50"></div>
+            <div class="work-box">
+              <div class="heading1">
+                <h5><a href="#">Trade & Grow Like a Whale</a></h5>
+                <div class="space16"></div>
+                <p>Use smart tools to trade, hold, and grow your holdings — safely and confidently.</p>
+              </div>
+              <div class="image">
+                <img src=" img/work/work1-img3.png" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--===== WORK AREA END =======-->
+
+  <!--===== MOBILE AREA START =======-->
+
+  <div class="mobile-area sp" style="background-image: url( img/bg/cta1-bg.png);">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-5">
+          <div class="heading1-w">
+            <span class="span" data-aos="zoom-in-left" data-aos-duration="700">Mobile Trading, Made Simple </span>
+            <h2 class="text-anime-style-3">Download the BitZup App</h2>
+            <div class="space16"></div>
+            <p data-aos="fade-right" data-aos-duration="900">Trade anytime, anywhere — with the BitZup app, your crypto
+              is secure and your gains are in your hands. Available on iOS and Android.</p>
+            <div class="space30"></div>
+            <div class="button" data-aos="fade-right" data-aos-duration="1000">
+              <a href="https://apps.apple.com/app/bitzup/id6749609757" target="_blank"><img src=" img/others/apple-btn.png" alt=""></a>
+              <a href="https://play.google.com/store/apps/details?id=com.bitzup" target="_blank"><img
+                  src=" img/others/goole-btn.png" alt=""></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="mobile-area images">
+            <div class="bg">
+              <img src=" img/bg/mobile-image-bg.png" alt="">
+            </div>
+            <div class="main-image">
+              <img src=" img/others/mobile-area-img.png" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--===== MOBILE AREA END =======-->
+
+  <!--===== TESTIMONIAL AREA START =======-->
+
+  <section class="testimonials-2 sp">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7 m-auto text-center">
+          <div class="heading1">
+            <span class="span" data-aos="zoom-in-left" data-aos-duration="700">Testimonials</span>
+            <h2 class="text-anime-style-3">Feedback Our Investor</h2>
+          </div>
+        </div>
+      </div>
+      <div class="space30"></div>
+      <div class="row">
+        <div class="col-xl-6 col-md-12 left _relative">
+          <div class="swiper swiper-testimonial-2">
+            <div class="swiper-wrapper">
+
+              <div class="swiper-slide">
+                <div class="testimonials-box-2">
+                  <div class="icon">
+                    <img src="img/icons/tes1-icon.png" alt="">
+                  </div>
+                  <p class="text">
+                    "I’d never bought crypto before BitzUp. It’s really easy for me to use, even when I didn’t
+                    know much. My first trade was done in minutes and my money felt safe.”
+                  </p>
+                  <div class="bottom">
+                    <div class="info">
+                      <img src="img/testimonial/tes1-img1.png" alt="">
+                      <div class="content">
+                        <h6 class="name"><a href="#">Nguyen Thi Lan </a></h6>
+                        <p class="country"> Malaysia</p>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="testimonials-box-2">
+                  <div class="icon">
+                    <img src="img/icons/tes1-icon.png" alt="">
+                  </div>
+                  <p class="text">
+                    "I like that there are no hidden fees. BitzUp is clear and my withdrawals come fast. Good for
+                    me because I trade when I have time after work.”
+                  </p>
+                  <div class="bottom">
+                    <div class="info">
+                      <img src="img/testimonial/tes1-img2.png" alt="">
+                      <div class="content">
+                        <h6 class="name"><a href="#">Kanya Suphan</a></h6>
+                        <p class="country">Thailand </p>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="testimonials-box-2">
+                  <div class="icon">
+                    <img src="img/icons/tes1-icon.png" alt="">
+                  </div>
+                  <p class="text">
+                    "I started small and now I trade bigger amounts. BitzUp gives me peace of mind. I’ve never
+                    had issues with orders and the support team replies fast.”
+                  </p>
+                  <div class="bottom">
+                    <div class="info">
+                      <img src="img/testimonial/tes1-img3.png" alt="">
+                      <div class="content">
+                        <h6 class="name"><a href="#">Lucas Oliveira</a></h6>
+                        <p class="country">Brazil </p>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="testimonials-box-2">
+                  <div class="icon">
+                    <img src="img/icons/tes1-icon.png" alt="">
+                  </div>
+                  <p class="text">
+                    "Trust is why I use BitzUp. The security is strong and I can trade anytime without worry. It
+                    feels good to know my funds are safe”
+                  </p>
+                  <div class="bottom">
+                    <div class="info">
+                      <img src="img/testimonial/tes1-img4.png" alt="">
+                      <div class="content">
+                        <h6 class="name"><a href="#">Amina Farouk </a></h6>
+                        <p class="country"> Nigeria </p>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="testimonials-box-2">
+                  <div class="icon">
+                    <img src="img/icons/tes1-icon.png" alt="">
+                  </div>
+                  <p class="text">
+                    "I like how simple the app is. I can buy and sell fast and I always know what’s happening
+                    with my balance. I tell my friends to try it too.”
+                  </p>
+                  <div class="bottom">
+                    <div class="info">
+                      <img src="img/testimonial/tes1-img5.png" alt="">
+                      <div class="content">
+                        <h6 class="name"><a href="#">Janelle Cruz </a></h6>
+                        <p class="country"> Philippines </p>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="pagination-buttons">
+            <div class="swiper-button-next">
+              <button><i class="fa-solid fa-angle-right"></i></button>
+            </div>
+            <div class="swiper-button-prev">
+              <button><i class="fa-solid fa-angle-left"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-6 col-md-12">
+          <div class="map-testimonial">
+            <img class="map" src=" img/testimonial/map.png" alt="">
+
+            <div class="swiper swiper-thumb2">
+              <div class="swiper-wrapper list-img">
+                <div class="swiper-slide">
+                  <div>
+                    <img src=" img/testimonial/tes1-img1.png" alt="">
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div><img src=" img/testimonial/tes1-img2.png" alt=""></div>
+                </div>
+                <div class="swiper-slide">
+                  <div><img src=" img/testimonial/tes1-img3.png" alt=""></div>
+                </div>
+                <div class="swiper-slide">
+                  <div><img src=" img/testimonial/tes1-img4.png" alt=""></div>
+                </div>
+                <div class="swiper-slide">
+                  <div><img src=" img/testimonial/tes1-img5.png" alt=""></div>
+                </div>
+                <div class="swiper-slide">
+                  <div><img src=" img/testimonial/tes1-img6.png" alt=""></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--===== TESTIMONIAL AREA END =======-->
+
+
+  <!--===== BLOG AREA END =======-->
+
+  <!--===== CTA AREA START =======-->
+
+  <div class="cta1" style="background-image: url( img/bg/cta1-bg.png);">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="heading1-w">
+            <h2>Claim Your $125 SignUp Bonus — Limited Time!</h2>
+            <div class="space16"></div>
+            <p>Kickstart your BitZup journey with up to $125 in free trading credits. Create your account, start trading
+              securely — and grow from retail to whale. Conditions apply.</p>
+
+            <div class="space30"></div>
+            <div class="buttons">
+              <a class="theme-btn1 btn2 btn--ripple ripple"
+                href="https://play.google.com/store/apps/details?id=com.bitzup">Sign Up Now <i
+                  class="fa-solid fa-arrow-right"></i></a>
+              <!-- <a class="theme-btn1 btn3 btn--ripple ripple" href="#">Explore BitZup Market <i
+                  class="fa-solid fa-arrow-right"></i></a> -->
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="cta1-all-imags">
+            <div class="image1">
+              <img src=" img/bg/cta1-shape-bg.png" alt="">
+            </div>
+            <div class="image2">
+              <img src=" img/others/cta1-mian-img.png" alt="">
+            </div>
+            <div class="coin-img">
+              <!-- <img src=" img/hero/hero1-coin.png" alt=""> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--===== CTA AREA START =======-->
+
+
+  <!--===== FOOTER AREA START =======-->
+
+  <div class="footer1 _relative">
+    <div class="container">
+      <div class="footer-bg">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 col-12">
+            <div>
+              <a href="/assets/index" class="logo">
+                <img src="img/logo/logo.png" alt="">
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-4 col-6">
+            <div class="single-footer-items pl-5">
+              <h3>Quick Links</h3>
+
+                <ul class="menu-list">
+                <li><a href="/assets/aml-cft-policy.html" target="blank">AML Policy Statement </a></li>
+                <li><a href="/assets/trading-policy.html" target="blank">Trading policy</a></li>
+                <li><a href="/assets/risk-disclosure.html" target="blank">Risk Disclosure</a></li>
+                <li><a href="/assets/cookies-policy.html" target="blank">Cookies Policy</a></li>
+                <li><a href="/assets/user-agreement.html" target="blank">User Agreement</a></li>
+                <li><a href="/assets/terms-of-use.html" target="blank">Terms of use</a></li>
+                <li><a href="/assets/privacy-policy.html" target="blank">Privacy Policy</a></li>
+              </ul>
+            </div>
+          </div>
+
+
+          <div class="col-lg-4 col-md-4 col-6">
+            <div class="single-footer-items">
+              <h3>Need Help?</h3>
+
+              <ul class="contact-info">
+                <!-- <li><a href="tel:+(1)1234567890">+(1) 123 456 7890</a></li> -->
+                <li><a href="#">support@bitzup.com</a></li>
+
+              </ul>
+
+              <ul class="icons">
+                <li>
+                  <a href="https://x.com/BitZup_Official"><i class="fa-brands fa-x-twitter"></i></a> <!-- X () -->
+                </li>
+                <li>
+                  <a href="https://t.me/bitzup_official"><i class="fa-brands fa-telegram"></i></a> <!-- Telegram -->
+                </li>
+              </ul>
+
+            </div>
+          </div>
+
+        </div>
+
+        
+      </div>
+
+      <div class="space70"></div>
+    </div>
+
+    <div class="copyright-area _relative">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <div class="coppyright">
+              <p>Copyright © 2025 BitZup. All rights reserved.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!--===== FOOTER AREA END =======-->
+
+
+
+  <script src=" js/bootstrap.min.js"></script>
+  <script src=" js/fontawesome.js"></script>
+  <script src=" js/mobile-menu.js"></script>
+  <script src=" js/jquery.magnific-popup.js"></script>
+  <script src=" js/owl.carousel.min.js"></script>
+  <script src=" js/jquery.countup.js"></script>
+  <script src=" js/slick-slider.js"></script>
+  <script src=" js/jquery.nice-select.js"></script>
+  <script src=" js/gsap.min.js"></script>
+  <script src=" js/apexcharts.js"></script>
+  <script src=" js/ScrollTrigger.min.js"></script>
+  <script src=" js/Splitetext.js"></script>
+  <script src=" js/text-animation.js"></script>
+  <script src=" js/switchmode.js"></script>
+  <script src=" js/aos.js"></script>
+  <script src=" js/SmoothScroll.js"></script>
+  <script src=" js/swiper.js"></script>
+  <script src=" js/jquery.lineProgressbar.js"></script>
+  <script src=" js/tilt.jquery.js"></script>
+  <script src=" js/chart.js"></script>
+  <script src=" js/animation.js"></script>
+  <script src=" js/main.js"></script>
+
+
+
+</body>
+
+</html>
