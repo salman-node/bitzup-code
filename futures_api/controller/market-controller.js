@@ -81,7 +81,7 @@ dotenv.config({
 export const getCurrData = async (req, resp) => {
     const { symbol } = req.query;
     try {
-        const query = "SELECT symbol,base_coin,last_price,volume_24h, change_24h, max_leverage FROM futures_currencies where symbol = ? and status = 1";
+        const query = "SELECT symbol,base_coin,last_price,volume_24h, change_24h, max_leverage FROM futures_currencies where symbol = ? and status = 'Active'";
         const rows = await pool.query(query, [symbol.toUpperCase()]);
 
         return resp.status(200).json({
@@ -99,7 +99,7 @@ export const getCurrData = async (req, resp) => {
 
 export const getAllCurrData = async (req, resp) => {
     try {
-        const query = "SELECT symbol,base_coin,last_price,volume_24h, change_24h FROM futures_currencies where status = 1";
+        const query = "SELECT symbol,base_coin,last_price,volume_24h, change_24h FROM futures_currencies where status = 'Active'";
         const rows = await pool.query(query);
 
         return resp.status(200).json({
@@ -117,7 +117,7 @@ export const getAllCurrData = async (req, resp) => {
 
 export const getFuturesCurrencies = async (_req, resp) => {
     try {
-        const query = "SELECT symbol, base_coin, icon,last_price,volume_24h,change_24h,max_leverage,price_decimal,qty_decimal,qty_step, minOrderQty, maxOrderQty, maxMktOrderQty FROM futures_currencies where status = 1";
+        const query = "SELECT symbol, base_coin, icon,last_price,volume_24h,change_24h,max_leverage,price_decimal,qty_decimal,qty_step, minOrderQty, maxOrderQty, maxMktOrderQty FROM futures_currencies where status = 'Active'";
         const rows = await pool.query(query);
 
         // Append full icon URL
@@ -146,7 +146,7 @@ export const getFavCurrencies = async (req, resp) => {
         fc.change_24h, fc.max_leverage, fc.price_decimal, fc.qty_decimal, fc.qty_step, fc.minOrderQty, fc.maxOrderQty, fc.maxMktOrderQty
         FROM futures_currencies fc
         INNER JOIN futures_fav_currencies ffc 
-        ON fc.symbol = ffc.symbol WHERE ffc.user_id = ? AND fc.status = '1'`;
+        ON fc.symbol = ffc.symbol WHERE ffc.user_id = ? AND fc.status = 'Active'`;
         const rows = await pool.query(query, [user_id]);
 
         return resp.status(200).json({
@@ -251,7 +251,7 @@ export const addFavorite = async (req, resp) => {
 export const marketSettings = async (req, resp) => {
     const { symbol } = req.query;
     try {
-        const query = "SELECT max_leverage,price_decimal,qty_decimal,qty_step, minOrderQty, maxOrderQty, maxMktOrderQty FROM futures_currencies where symbol = ? and status = 1";
+        const query = "SELECT max_leverage,price_decimal,qty_decimal,qty_step, minOrderQty, maxOrderQty, maxMktOrderQty FROM futures_currencies where symbol = ? and status = 'Active'";
         const rows = await pool.query(query, [symbol.toUpperCase()]);
 
         return resp.status(200).json({

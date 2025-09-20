@@ -16,7 +16,7 @@ export const setLeverage = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status : "0", message: "Account freezed or not found" });
@@ -51,7 +51,7 @@ export const getPosition = async (req, resp) => {
     const { quote_coin } = req.body;
     const { user_id } = req.user;
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -74,7 +74,7 @@ export const getPosition = async (req, resp) => {
                 let price_decimal;
                 let qty_decimal;
                 const priceDecimalsRows = await pool.query(
-                    `SELECT price_decimal, qty_decimal FROM futures_currencies WHERE symbol = ? AND status = 1`,
+                    `SELECT price_decimal, qty_decimal FROM futures_currencies WHERE symbol = ? AND status = 'Active'`,
                     [item.symbol.toUpperCase()]
                 );
 
@@ -129,7 +129,7 @@ export const getLeverage = async (req, resp) => {
     const { symbol } = req.body;
     const { user_id } = req.user;
     try {
-        const rows = await pool.query(`Select api_key, api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key, api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -162,7 +162,7 @@ export const switchMarginMode = async (req, resp) => {
     const { margin_mode } = req.body;
     const { user_id } = req.user;
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -205,7 +205,7 @@ export const placeOrder = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -271,7 +271,7 @@ export const cancelOrder = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -306,7 +306,7 @@ export const cancelAllOrders = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -352,7 +352,7 @@ export const modifyOrder = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -415,7 +415,7 @@ export const closePosition = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -521,7 +521,7 @@ export const getOpenOrders = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -587,7 +587,7 @@ export const getOpenOrders = async (req, resp) => {
         let transformedOrders = [];
 
         const decimalRows = await pool.query(
-            `SELECT symbol, price_decimal, qty_decimal FROM futures_currencies WHERE status = 1`
+            `SELECT symbol, price_decimal, qty_decimal FROM futures_currencies WHERE status = 'Active'`
         );
 
         const decimalsMap = new Map(
@@ -736,7 +736,7 @@ export const getOrderHistory = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -862,7 +862,7 @@ export const getTradeHistory = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -955,7 +955,7 @@ export const getClosedPnL = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -1036,7 +1036,7 @@ export const addIsolatedMargin = async (req, resp) => {
     const { symbol, margin } = req.body;
     const { user_id } = req.user;
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -1070,7 +1070,7 @@ export const autoIsolatedMargin = async (req, resp) => {
     const { symbol, auto_margin } = req.body;
     const { user_id } = req.user;
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -1105,7 +1105,7 @@ export const setTradingStop = async (req, resp) => {
     const { user_id } = req.user;
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });

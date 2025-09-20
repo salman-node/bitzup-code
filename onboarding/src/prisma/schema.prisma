@@ -7,12 +7,169 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model activity_logs {
+  id            Int      @id @default(autoincrement())
+  user_id       String   @db.VarChar(35)
+  ip_address    String   @db.VarChar(35)
+  activity_type String   @db.VarChar(100)
+  device_type   String   @db.VarChar(50)
+  device_info   String   @db.VarChar(100)
+  location      String?  @db.VarChar(250)
+  timestamp     DateTime @default(now()) @db.Timestamp(0)
+}
+
+model admins {
+  id         Int     @id @default(autoincrement())
+  email      String  @db.VarChar(50)
+  username   String  @db.VarChar(20)
+  password   String  @db.VarChar(255)
+  secretKey  String? @db.VarChar(255)
+  last_login BigInt  @default(0)
+  ip_address String? @db.VarChar(255)
+}
+
+model balances {
+  id              Int       @id @default(autoincrement())
+  user_id         String    @db.VarChar(20)
+  currency_id     String    @db.VarChar(20)
+  main_balance    Decimal   @default(0.00000000) @db.Decimal(30, 8)
+  locked_balance  Decimal   @default(0.00000000) @db.Decimal(30, 8)
+  current_balance Decimal   @default(0.00000000) @db.Decimal(30, 8)
+  updated_at      DateTime? @db.Timestamp(0)
+  created_at      DateTime  @default(now()) @db.Timestamp(0)
+
+  @@unique([user_id, currency_id], map: "unique_user_currency")
+  @@unique([user_id, currency_id], map: "user_id")
+}
+
+model buy_sell_order_response {
+  id           Int     @id @default(autoincrement())
+  order_id     String  @db.VarChar(50)
+  api_order_id String  @default("") @db.VarChar(50)
+  response     String? @db.LongText
+}
+
+model buy_sell_pro_in_order {
+  id                        Int                              @id @default(autoincrement())
+  user_id                   String                           @db.VarChar(35)
+  pair_id                   String                           @db.VarChar(20)
+  type                      buy_sell_pro_in_order_type
+  base_quantity             Decimal                          @db.Decimal(30, 8)
+  quote_quantity            Decimal                          @db.Decimal(30, 8)
+  executed_base_quantity    Decimal                          @default(0.00000000) @db.Decimal(30, 8)
+  executed_quote_quantity   Decimal                          @default(0.00000000) @db.Decimal(30, 8)
+  order_price               Decimal                          @default(0.00000000) @db.Decimal(30, 8)
+  executed_base_after_fees  Decimal                          @default(0.00000000) @db.Decimal(30, 8)
+  executed_quote_after_fees Decimal                          @default(0.00000000) @db.Decimal(30, 8)
+  order_id                  String                           @db.VarChar(100)
+  api_order_id              String                           @default("") @db.VarChar(100)
+  order_type                buy_sell_pro_in_order_order_type
+  status                    String                           @default("NEW") @db.VarChar(25)
+  trade_id                  BigInt
+  api_id                    BigInt                           @default(0)
+  date_time                 BigInt?
+  buy_sell_fees             Decimal                          @db.Decimal(30, 0)
+  stop_limit_price          Decimal                          @default(0.00000000) @db.Decimal(30, 8)
+  api                       String                           @default("0") @db.VarChar(35)
+  device                    String                           @default("") @db.VarChar(30)
+}
+
+model buy_sell_pro_limit_open {
+  id                      Int                                @id @default(autoincrement())
+  user_id                 String                             @db.VarChar(20)
+  pair_id                 Int
+  type                    buy_sell_pro_limit_open_type
+  base_quantity           Decimal                            @db.Decimal(30, 8)
+  quote_quantity          Decimal                            @db.Decimal(30, 8)
+  order_price             Decimal                            @db.Decimal(30, 8)
+  executed_base_quantity  Decimal                            @db.Decimal(30, 8)
+  executed_quote_quantity Decimal                            @db.Decimal(30, 8)
+  stop_limit_price        Decimal                            @default(0.00000000) @db.Decimal(30, 8)
+  oco_stop_limit_price    Decimal?                           @db.Decimal(30, 8)
+  final_amount            Decimal                            @default(0.00000000) @db.Decimal(30, 8)
+  order_id                String                             @unique(map: "order_id") @db.VarChar(100)
+  api_order_id            String                             @default("") @db.VarChar(100)
+  order_type              buy_sell_pro_limit_open_order_type
+  buy_sell_fees           Decimal                            @default(0.00000000) @db.Decimal(30, 8)
+  fee_currency            String?                            @db.VarChar(35)
+  status                  String                             @default("OPEN") @db.VarChar(20)
+  api_id                  String                             @db.VarChar(25)
+  response                String?                            @db.Text
+  trade_id                BigInt                             @default(-1)
+  account_id              String                             @db.VarChar(50)
+  date_time               BigInt?
+  cancelled_date_time     BigInt?
+  response_time           String                             @default("") @db.VarChar(50)
+  profit                  Decimal                            @default(0.00000) @db.Decimal(10, 5)
+  api                     Int                                @default(0)
+  device                  String?                            @db.VarChar(30)
+  created_at              DateTime                           @default(now()) @db.Timestamp(0)
+  updated_at              DateTime?                          @db.Timestamp(0)
+
+  @@index([pair_id], map: "coin_id")
+  @@index([user_id], map: "user_id")
+  @@index([user_id, pair_id, order_id], map: "user_id_2")
+}
+
+model chains {
+  id                 Int                      @id @default(autoincrement())
+  chain_id           Int
+  chain_name         String                   @db.VarChar(50)
+  deposit_chain_name String                   @db.VarChar(50)
+  evm_compatible     chains_evm_compatible    @default(ZERO)
+  withdrawal_status  chains_withdrawal_status
+  deposit_status     chains_deposit_status
+  explorer_url       String                   @db.VarChar(500)
+  status             chains_status            @default(Active)
+  min_with           Decimal                  @default(0.00000000) @db.Decimal(15, 8)
+  min_dep            Decimal                  @default(0.00000000) @db.Decimal(15, 8)
+  netw_fee           Decimal                  @default(0.00000000) @db.Decimal(15, 8)
+}
+
+model ci_session {
+  id         String @id @db.VarChar(128)
+  ip_address String @db.VarChar(45)
+  timestamp  Int    @default(0) @db.UnsignedInt
+  data       Bytes  @db.Blob
+
+  @@index([timestamp], map: "ci_sessions_timestamp")
+}
+
 model countries {
   id           Int     @id @default(autoincrement())
   name         String
   phonecode    Int
   flag         String? @db.VarChar(50)
   timezone_utc String? @db.VarChar(20)
+}
+
+model crypto_pair {
+  id               Int                @id @default(autoincrement())
+  base_asset_id    String             @db.VarChar(20)
+  quote_asset_id   String             @db.VarChar(20)
+  pair_symbol      String             @unique(map: "pair_symbol") @db.VarChar(20)
+  current_price    Float
+  volume           Decimal            @default(0.00) @db.Decimal(18, 2)
+  min_base_qty     Float
+  max_base_qty     Float
+  min_quote_qty    Float
+  max_quote_qty    Float
+  trade_fee        Float
+  chart_id         String?            @db.VarChar(50)
+  icon             String             @db.VarChar(100)
+  trade_status     Int
+  pro_trade        Float
+  change_in_price  Decimal?           @default(0.00) @db.Decimal(20, 2)
+  quantity_decimal Int
+  price_decimal    Int
+  api_id           String             @default("binance") @db.VarChar(35)
+  popular          Int                @default(0)
+  status           crypto_pair_status @default(ONE)
+  created_at       DateTime           @default(now()) @db.Timestamp(0)
+  updated_at       DateTime?          @db.Timestamp(0)
+
+  @@unique([base_asset_id, quote_asset_id], map: "base_asset_id")
+  @@unique([base_asset_id, quote_asset_id], map: "unique_pair")
 }
 
 model currencies {
@@ -48,39 +205,15 @@ model currencies {
   @@index([symbol], map: "symbol")
 }
 
-model favoritecurrency {
-  id      Int    @id @default(autoincrement())
-  pair_id String @db.VarChar(30)
-  user_id String @db.VarChar(20)
-}
+model currency_network {
+  id               Int                     @id @default(autoincrement())
+  currency_id      String                  @db.VarChar(35)
+  network_id       Int
+  contract_address String                  @db.VarChar(200)
+  address          String?                 @db.VarChar(250)
+  status           currency_network_status
 
-model balances {
-  id              Int       @id @default(autoincrement())
-  user_id         String    @db.VarChar(20)
-  currency_id     String    @db.VarChar(20)
-  main_balance    Decimal   @default(0.00000000) @db.Decimal(30, 8)
-  locked_balance  Decimal   @default(0.00000000) @db.Decimal(30, 8)
-  current_balance Decimal   @default(0.00000000) @db.Decimal(30, 8)
-  updated_at      DateTime? @db.Timestamp(0)
-  created_at      DateTime  @default(now()) @db.Timestamp(0)
-
-  @@unique([user_id, currency_id], map: "user_id")
-  @@unique([user_id, currency_id], map: "unique_user_currency")
-}
-
-model chains {
-  id                 Int                      @id @default(autoincrement())
-  chain_id           Int
-  chain_name         String                   @db.VarChar(50)
-  deposit_chain_name String                   @db.VarChar(50)
-  evm_compatible     chains_evm_compatible    @default(ZERO)
-  withdrawal_status  chains_withdrawal_status
-  deposit_status     chains_deposit_status
-  explorer_url       String                   @db.VarChar(500)
-  status             chain_status             @default(Active)
-  min_with           Decimal                  @default(0.00000000) @db.Decimal(15, 8)
-  min_dep            Decimal                  @default(0.00000000) @db.Decimal(15, 8)
-  netw_fee           Decimal                  @default(0.00000000) @db.Decimal(15, 8)
+  @@unique([currency_id, network_id], map: "currency_id")
 }
 
 model deposit_history {
@@ -97,193 +230,75 @@ model deposit_history {
   status         deposit_history_status? @default(PENDING)
 }
 
-model withdrawl_history {
-  id              Int                       @unique(map: "id") @default(autoincrement())
-  date            DateTime                  @db.DateTime(0)
-  user_id         String                    @db.VarChar(35)
-  coin_id         String                    @db.VarChar(35)
-  chain_id        Int
-  memo            String                    @db.VarChar(50)
-  address         String                    @db.VarChar(50)
-  destination_tag String                    @db.VarChar(50)
-  amount          Decimal                   @db.Decimal(20, 3)
-  fiat_amount     Decimal                   @db.Decimal(30, 8)
-  fees            Decimal                   @db.Decimal(30, 8)
-  final_amount    Decimal                   @db.Decimal(30, 8)
-  transaction_id  String?                   @db.VarChar(100)
-  status          withdrawl_history_status? @default(PENDING)
-  created_at      DateTime                  @default(now()) @db.Timestamp(0)
-
-  @@unique([coin_id, chain_id, date, user_id], map: "coin_id")
+model favoritecurrency {
+  id      Int    @id @default(autoincrement())
+  pair_id String @db.VarChar(30)
+  user_id String @db.VarChar(20)
 }
 
-model buy_sell_pro_limit_open {
-  id                      Int                 @id @default(autoincrement())
-  user_id                 String              @db.VarChar(20)
-  pair_id                 Int
-  type                    buy_sell_type
-  base_quantity           Decimal             @db.Decimal(30, 8)
-  quote_quantity          Decimal             @db.Decimal(30, 8)
-  order_price             Decimal             @db.Decimal(30, 8)
-  executed_base_quantity  Decimal             @db.Decimal(30, 8)
-  executed_quote_quantity Decimal             @db.Decimal(30, 8)
-  stop_limit_price        Decimal             @default(0.00000000) @db.Decimal(30, 8)
-  oco_stop_limit_price    Decimal?            @db.Decimal(30, 8)
-  final_amount            Decimal             @default(0.00000000) @db.Decimal(30, 8)
-  order_id                String              @unique(map: "order_id") @db.VarChar(100)
-  api_order_id            String              @default("") @db.VarChar(100)
-  order_type              buy_sell_order_type
-  buy_sell_fees           Decimal             @default(0.00000000) @db.Decimal(30, 8)
-  fee_currency            String?             @db.VarChar(35)
-  status                  String              @default("OPEN") @db.VarChar(20)
-  api_id                  String              @db.VarChar(25)
-  response                String?             @db.Text
-  trade_id                BigInt              @default(-1)
-  account_id              String              @db.VarChar(50)
-  date_time               BigInt?
-  cancelled_date_time     BigInt?
-  response_time           String              @default("") @db.VarChar(50)
-  profit                  Decimal             @default(0.00000) @db.Decimal(10, 5)
-  api                     Int                 @default(0)
-  device                  String?             @db.VarChar(30)
-  created_at              DateTime            @default(now()) @db.Timestamp(0)
-  updated_at              DateTime?           @db.Timestamp(0)
-
-  @@index([pair_id], map: "coin_id")
-  @@index([user_id], map: "user_id")
-  @@index([user_id, pair_id, order_id], map: "user_id_2")
+model futures_currencies {
+  id             Int                       @id @default(autoincrement())
+  symbol         String                    @unique(map: "symbol") @db.VarChar(50)
+  base_coin      String?                   @db.VarChar(20)
+  quote_coin     String?                   @db.VarChar(10)
+  icon           String?                   @db.VarChar(30)
+  last_price     Decimal                   @db.Decimal(20, 8)
+  price_decimal  Int?
+  qty_decimal    Int?
+  qty_step       Int?
+  minOrderQty    Decimal?                  @db.Decimal(10, 6)
+  maxOrderQty    Decimal?                  @db.Decimal(20, 8)
+  maxMktOrderQty Decimal?                  @db.Decimal(20, 8)
+  volume_24h     Decimal                   @db.Decimal(30, 8)
+  change_24h     Decimal                   @db.Decimal(10, 4)
+  max_leverage   Int?
+  status         futures_currencies_status @default(Active)
+  updated_at     DateTime                  @default(now()) @db.Timestamp(0)
 }
 
-model buy_sell_pro_in_order {
-  id                        Int                 @id @default(autoincrement())
-  user_id                   String              @db.VarChar(35)
-  pair_id                   String              @db.VarChar(20)
-  type                      buy_sell_type
-  base_quantity             Decimal             @db.Decimal(30, 8)
-  quote_quantity            Decimal             @db.Decimal(30, 8)
-  executed_base_quantity    Decimal             @default(0.00000000) @db.Decimal(30, 8)
-  executed_quote_quantity   Decimal             @default(0.00000000) @db.Decimal(30, 8)
-  order_price               Decimal             @default(0.00000000) @db.Decimal(30, 8)
-  executed_base_after_fees  Decimal             @default(0.00000000) @db.Decimal(30, 8)
-  executed_quote_after_fees Decimal             @default(0.00000000) @db.Decimal(30, 8)
-  order_id                  String              @db.VarChar(100)
-  api_order_id              String              @default("") @db.VarChar(100)
-  order_type                buy_sell_order_type
-  status                    String              @default("NEW") @db.VarChar(25)
-  trade_id                  BigInt
-  api_id                    BigInt              @default(0)
-  date_time                 BigInt?
-  buy_sell_fees             Decimal             @db.Decimal(30, 0)
-  stop_limit_price          Decimal             @default(0.00000000) @db.Decimal(30, 8)
-  api                       String              @default("0") @db.VarChar(35)
-  device                    String              @default("") @db.VarChar(30)
+model futures_deposit_withdrawl {
+  id             Int                              @id @default(autoincrement())
+  transfer_id    String                           @unique(map: "transfer_id") @db.VarChar(250)
+  coin           String                           @db.VarChar(25)
+  amount         Decimal                          @db.Decimal(20, 8)
+  from_member_id String                           @db.VarChar(25)
+  to_member_id   String                           @db.VarChar(25)
+  type           futures_deposit_withdrawl_type
+  status         futures_deposit_withdrawl_status
+  created_at     DateTime                         @default(now()) @db.Timestamp(0)
 }
 
-model buy_sell_order_response {
-  id           Int     @id @default(autoincrement())
-  order_id     String  @db.VarChar(50)
-  api_order_id String  @default("") @db.VarChar(50)
-  response     String? @db.LongText
+model futures_fav_currencies {
+  id      Int    @id @default(autoincrement())
+  symbol  String @db.VarChar(50)
+  user_id String @db.VarChar(50)
 }
 
-model otp {
-  id        Int    @id @default(autoincrement())
-  user_id   String @db.VarChar(20)
-  otp       String
-  createdAt BigInt
-  expiresAt BigInt
+model futures_sub_acc {
+  id             Int                    @id @default(autoincrement())
+  user_id        String                 @unique(map: "user_id_2") @db.VarChar(50)
+  bybit_username String?                @db.VarChar(16)
+  account_id     String                 @unique(map: "user_id") @db.VarChar(16)
+  api_key        String                 @db.VarChar(500)
+  api_secret     String                 @db.VarChar(500)
+  api            String                 @db.VarChar(50)
+  status         futures_sub_acc_status @default(Active)
+  created_at     DateTime               @default(now()) @db.Timestamp(0)
 }
 
-model user {
-  id                       Int       @id @default(autoincrement())
-  user_id                  String    @unique(map: "user_id_2") @db.VarChar(20)
-  uid                      Int       @unique(map: "uid")
-  name                     String
-  email                    String    @unique(map: "User_email_key")
-  phone                    String
-  country                  String
-  password                 String
-  estimate_holdings_usd    Decimal?  @db.Decimal(30, 8)
-  withdrawal_password      String?
-  withdrawal_pass_locktime DateTime? @db.DateTime(0)
-  token                    String?   @db.VarChar(300)
-  token_string             String    @db.VarChar(100)
-  login_count              Int       @default(0)
-  otp_count                Int       @default(0)
-  lockout_time             DateTime? @db.Timestamp(0)
-  referral_url             String?   @db.VarChar(150)
-  kyc_level                Int       @default(0)
-  vip_level                Int       @default(0)
-  anti_phishing_code       String?   @db.VarChar(32)
-  status                   Boolean   @default(true)
-  fcm_token                String?
-  secret_key               String?   @db.LongText
-  isAuth                   fa_auth   @default(Inactive)
-  device_id                String?
-  created_at               DateTime  @default(now()) @db.Timestamp(0)
-
-  @@index([user_id], map: "user_id")
-}
-
-model admins {
-  id         Int     @id @default(autoincrement())
-  email      String  @db.VarChar(50)
-  username   String  @db.VarChar(20)
-  password   String  @db.VarChar(255)
-  secretKey  String? @db.VarChar(255)
-  last_login BigInt  @default(0)
-  ip_address String? @db.VarChar(255)
-}
-
-model user_wallet {
-  id             Int                        @id @default(autoincrement())
-  user_id        String                     @db.VarChar(20)
-  chain_id       Int
-  evm_compatible user_wallet_evm_compatible @default(ZERO)
-  memo           String                     @db.VarChar(50)
-  address        String                     @db.VarChar(50)
-
-  @@unique([user_id, chain_id], map: "user_id_2")
-}
-
-model crypto_pair {
-  id               Int                @id @default(autoincrement())
-  base_asset_id    String             @db.VarChar(20)
-  quote_asset_id   String             @db.VarChar(20)
-  pair_symbol      String             @unique(map: "pair_symbol") @db.VarChar(20)
-  current_price    Float
-  volume           Decimal            @default(0.00) @db.Decimal(18, 2)
-  min_base_qty     Float
-  max_base_qty     Float
-  min_quote_qty    Float
-  max_quote_qty    Float
-  trade_fee        Float
-  chart_id         String?            @db.VarChar(50)
-  icon             String             @db.VarChar(100)
-  trade_status     Int
-  pro_trade        Float
-  change_in_price  Decimal?           @default(0.00) @db.Decimal(20, 2)
-  quantity_decimal Int
-  price_decimal    Int
-  api_id           String             @default("binance") @db.VarChar(35)
-  popular          Int                @default(0)
-  status           crypto_pair_status @default(ONE)
-  created_at       DateTime           @default(now()) @db.Timestamp(0)
-  updated_at       DateTime?          @db.Timestamp(0)
-
-  @@unique([base_asset_id, quote_asset_id], map: "unique_pair")
-  @@unique([base_asset_id, quote_asset_id], map: "base_asset_id")
-}
-
-model activity_logs {
-  id            Int      @id @default(autoincrement())
-  user_id       String   @db.VarChar(35)
-  ip_address    String   @db.VarChar(35)
-  activity_type String   @db.VarChar(100)
-  device_type   String   @db.VarChar(50)
-  device_info   String   @db.VarChar(100)
-  location      String?  @db.VarChar(250)
-  timestamp     DateTime @default(now()) @db.Timestamp(0)
+model login_histories {
+  id          Int                         @id @default(autoincrement())
+  user_id     Int
+  ip_address  String?                     @db.VarChar(255)
+  login_time  BigInt
+  browser     String?                     @db.VarChar(255)
+  version     String?                     @db.VarChar(255)
+  platform    String?                     @db.VarChar(255)
+  agent       String?                     @db.VarChar(255)
+  application login_histories_application @default(Web)
+  member_type login_histories_member_type @default(User)
+  lat         String?                     @db.VarChar(255)
+  longt       String?                     @db.VarChar(255)
 }
 
 model matched_orders {
@@ -300,50 +315,12 @@ model matched_orders {
   updated_at        DateTime? @db.Timestamp(0)
 }
 
-model currency_network {
-  id               Int                     @id @default(autoincrement())
-  currency_id      String                  @db.VarChar(35)
-  network_id       Int
-  contract_address String                  @db.VarChar(200)
-  address          String?                 @db.VarChar(250)
-  status           currency_network_status
-
-  @@unique([currency_id, network_id], map: "currency_id")
-}
-
-model trade_fee {
-  id          Int      @id @default(autoincrement())
-  order_id    String   @db.VarChar(50)
-  user_id     String   @db.VarChar(32)
-  pair_id     Int
-  currency_id String   @db.VarChar(35)
-  amount      Decimal  @db.Decimal(30, 8)
-  fee         Decimal  @db.Decimal(30, 8)
-  created_at  DateTime @default(now()) @db.Timestamp(0)
-}
-
-model users_transactions {
-  id          Int                        @id @default(autoincrement())
-  user_id     String                     @db.VarChar(35)
-  coin_id     String                     @db.VarChar(35)
-  amount      Decimal                    @db.Decimal(30, 8)
-  opening     Decimal                    @db.Decimal(30, 8)
-  closing     Decimal                    @db.Decimal(30, 8)
-  order_id    String?                    @db.VarChar(50)
-  type        users_transactions_type
-  remarks     users_transactions_remarks
-  description String?                    @db.VarChar(500)
-  date_time   DateTime                   @default(now()) @db.DateTime(0)
-}
-
-model withdrawal_limit {
-  id                Int      @id @default(autoincrement())
-  currency_id       String   @db.VarChar(35)
-  withdraw_Limit_L0 Decimal  @db.Decimal(30, 8)
-  withdraw_Limit_L1 Decimal  @db.Decimal(30, 8)
-  withdraw_Limit_L2 Decimal  @db.Decimal(30, 8)
-  withdraw_Limit_L3 Decimal  @db.Decimal(30, 8)
-  created_at        DateTime @default(now()) @db.Timestamp(0)
+model otp {
+  id        Int    @id @default(autoincrement())
+  user_id   String @db.VarChar(20)
+  otp       String
+  createdAt BigInt
+  expiresAt BigInt
 }
 
 model staking_coins {
@@ -379,22 +356,67 @@ model support_data {
   url      String @db.VarChar(255)
 }
 
-model user_trade_volume {
-  id        Int      @id @default(autoincrement())
-  user_id   String   @unique(map: "user_id") @db.VarChar(35)
-  timestamp DateTime @default(now()) @db.Timestamp(0)
-  volume    Decimal  @db.Decimal(30, 8)
+model temp_email_changes {
+  id         Int                        @id @default(autoincrement())
+  user_id    String                     @db.VarChar(35)
+  old_email  String                     @db.VarChar(255)
+  new_email  String                     @db.VarChar(255)
+  status     temp_email_changes_status? @default(PENDING)
+  created_at DateTime?                  @default(now()) @db.Timestamp(0)
+  updated_at DateTime?                  @default(now()) @db.Timestamp(0)
+
+  @@unique([user_id, status], map: "user_id")
 }
 
-model vip_levels {
-  id                Int      @id @default(autoincrement())
-  vip_level         Int
-  asset_volume_min  Decimal? @db.Decimal(20, 2)
-  asset_volume_max  Decimal? @db.Decimal(20, 2)
-  asset_holding_min Decimal? @db.Decimal(20, 2)
-  asset_holding_max Decimal? @db.Decimal(20, 2)
-  maker_fee         Decimal? @db.Decimal(5, 4)
-  taker_fee         Decimal? @db.Decimal(5, 4)
+model trade_fee {
+  id          Int      @id @default(autoincrement())
+  order_id    String   @db.VarChar(50)
+  user_id     String   @db.VarChar(32)
+  pair_id     Int
+  currency_id String   @db.VarChar(35)
+  amount      Decimal  @db.Decimal(30, 8)
+  fee         Decimal  @db.Decimal(30, 8)
+  created_at  DateTime @default(now()) @db.Timestamp(0)
+}
+
+model user {
+  id                       Int         @id @default(autoincrement())
+  user_id                  String      @unique(map: "user_id_2") @db.VarChar(20)
+  uid                      Int         @unique(map: "uid")
+  name                     String
+  email                    String      @unique(map: "User_email_key")
+  phone                    String
+  country                  String
+  password                 String
+  estimate_holdings_usd    Decimal?    @db.Decimal(30, 8)
+  withdrawal_password      String?
+  withdrawal_pass_locktime DateTime?   @db.DateTime(0)
+  token                    String?     @db.VarChar(300)
+  token_string             String      @db.VarChar(100)
+  login_count              Int         @default(0)
+  otp_count                Int         @default(0)
+  lockout_time             DateTime?   @db.Timestamp(0)
+  referral_url             String?     @db.VarChar(150)
+  kyc_level                Int         @default(0)
+  vip_level                Int         @default(0)
+  anti_phishing_code       String?     @db.VarChar(32)
+  status                   Boolean     @default(true)
+  fcm_token                String?
+  secret_key               String?     @db.LongText
+  isAuth                   user_isAuth @default(Inactive)
+  device_id                String?
+  created_at               DateTime    @default(now()) @db.Timestamp(0)
+
+  @@index([user_id], map: "user_id")
+}
+
+model user_actions {
+  id        Int      @id @default(autoincrement())
+  admin_id  Int
+  user_id   String   @db.VarChar(55)
+  reason    String   @db.Text
+  type      String   @db.VarChar(55)
+  date_time DateTime @db.DateTime(0)
 }
 
 model user_bonus {
@@ -409,23 +431,6 @@ model user_bonus {
   updated_at        DateTime? @db.Timestamp(0)
 }
 
-model user_trading_subscriptions {
-  id          Int       @id @default(autoincrement())
-  user_id     String    @db.VarChar(35)
-  amount      Decimal   @db.Decimal(30, 8)
-  type        String    @db.VarChar(35)
-  currency_id String    @db.VarChar(35)
-  valid_till  DateTime? @db.Timestamp(0)
-  created_at  DateTime  @default(now()) @db.Timestamp(0)
-}
-
-model user_referrals {
-  id               Int      @id @default(autoincrement())
-  referred_user_id String   @db.VarChar(35)
-  referral_user_id String   @db.VarChar(35)
-  timestamp        DateTime @default(now()) @db.Timestamp(0)
-}
-
 model user_bonus_history {
   id          Int                     @id @default(autoincrement())
   user_id     String                  @db.VarChar(35)
@@ -433,49 +438,6 @@ model user_bonus_history {
   type        user_bonus_history_type
   description String                  @db.VarChar(200)
   timestamp   DateTime                @default(now()) @db.Timestamp(0)
-}
-
-model ci_session {
-  id         String @id @db.VarChar(128)
-  ip_address String @db.VarChar(45)
-  timestamp  Int    @default(0) @db.UnsignedInt
-  data       Bytes  @db.Blob
-
-  @@index([timestamp], map: "ci_sessions_timestamp")
-}
-
-model login_histories {
-  id          Int                         @id @default(autoincrement())
-  user_id     Int
-  ip_address  String?                     @db.VarChar(255)
-  login_time  BigInt
-  browser     String?                     @db.VarChar(255)
-  version     String?                     @db.VarChar(255)
-  platform    String?                     @db.VarChar(255)
-  agent       String?                     @db.VarChar(255)
-  application login_histories_application @default(Web)
-  member_type login_histories_member_type @default(User)
-  lat         String?                     @db.VarChar(255)
-  longt       String?                     @db.VarChar(255)
-}
-
-model user_actions {
-  id        Int      @id @default(autoincrement())
-  admin_id  Int
-  user_id   String   @db.VarChar(55)
-  reason    String   @db.Text
-  type      String   @db.VarChar(55)
-  date_time DateTime @db.DateTime(0)
-}
-
-model temp_email_changes {
-  id         Int                        @id @default(autoincrement())
-  user_id    String                     @db.VarChar(35)
-  old_email  String                     @db.VarChar(255)
-  new_email  String                     @db.VarChar(255)
-  status     temp_email_changes_status? @default(PENDING)
-  created_at DateTime?                  @default(now()) @db.Timestamp(0)
-  updated_at DateTime?                  @default(now()) @db.Timestamp(0)
 }
 
 model user_kyc {
@@ -505,115 +467,142 @@ model user_kyc {
   updated_at        DateTime?                   @default(now()) @db.Timestamp(0)
 }
 
-model futures_currencies {
-  id             Int                       @id @default(autoincrement())
-  symbol         String                    @unique(map: "symbol") @db.VarChar(50)
-  base_coin      String?                   @db.VarChar(20)
-  quote_coin     String?                   @db.VarChar(10)
-  icon           String?                   @db.VarChar(30)
-  last_price     Decimal                   @db.Decimal(20, 8)
-  price_decimal  Int?
-  qty_decimal    Int?
-  qty_step       Int?
-  minOrderQty    Decimal?                  @db.Decimal(10, 6)
-  maxOrderQty    Decimal?                  @db.Decimal(20, 8)
-  maxMktOrderQty Decimal?                  @db.Decimal(20, 8)
-  volume_24h     Decimal                   @db.Decimal(30, 8)
-  change_24h     Decimal                   @db.Decimal(10, 4)
-  max_leverage   Int?
-  status         futures_currencies_status @default(dbgenerated("1"))
-  updated_at     DateTime                  @default(now()) @db.Timestamp(0)
+model user_referrals {
+  id               Int      @id @default(autoincrement())
+  referred_user_id String   @db.VarChar(35)
+  referral_user_id String   @db.VarChar(35)
+  timestamp        DateTime @default(now()) @db.Timestamp(0)
 }
 
-model futures_deposit_withdrawl {
-  id             Int                              @id @default(autoincrement())
-  transfer_id    String                           @unique(map: "transfer_id") @db.VarChar(250)
-  coin           String                           @db.VarChar(25)
-  amount         Decimal                          @db.Decimal(20, 8)
-  from_member_id String                           @db.VarChar(25)
-  to_member_id   String                           @db.VarChar(25)
-  type           futures_deposit_withdrawl_type
-  status         futures_deposit_withdrawl_status
-  created_at     DateTime                         @default(now()) @db.Timestamp(0)
+model user_trade_volume {
+  id        Int      @id @default(autoincrement())
+  user_id   String   @unique(map: "user_id") @db.VarChar(35)
+  timestamp DateTime @default(now()) @db.Timestamp(0)
+  volume    Decimal  @db.Decimal(30, 8)
 }
 
-model futures_fav_currencies {
-  id      Int    @id @default(autoincrement())
-  symbol  String @db.VarChar(50)
-  user_id String @db.VarChar(50)
+model user_trading_subscriptions {
+  id          Int       @id @default(autoincrement())
+  user_id     String    @db.VarChar(35)
+  amount      Decimal   @db.Decimal(30, 8)
+  type        String    @db.VarChar(35)
+  currency_id String    @db.VarChar(35)
+  valid_till  DateTime? @db.Timestamp(0)
+  created_at  DateTime  @default(now()) @db.Timestamp(0)
 }
 
-model futures_sub_acc {
-  id             Int                    @id @default(autoincrement())
-  user_id        String                 @unique(map: "user_id_2") @db.VarChar(50)
-  bybit_username String?                @db.VarChar(16)
-  account_id     String                 @unique(map: "user_id") @db.VarChar(16)
-  api_key        String                 @db.VarChar(500)
-  api_secret     String                 @db.VarChar(500)
-  api            String                 @db.VarChar(50)
-  status         futures_sub_acc_status @default(dbgenerated("1"))
-  created_at     DateTime               @default(now()) @db.Timestamp(0)
+model user_wallet {
+  id             Int                        @id @default(autoincrement())
+  user_id        String                     @db.VarChar(20)
+  chain_id       Int
+  evm_compatible user_wallet_evm_compatible @default(ZERO)
+  memo           String                     @db.VarChar(50)
+  address        String                     @db.VarChar(50)
+
+  @@unique([user_id, chain_id], map: "user_id_2")
 }
 
-enum fa_auth {
-  Inactive
-  Active
+model users_transactions {
+  id          Int                        @id @default(autoincrement())
+  user_id     String                     @db.VarChar(35)
+  coin_id     String                     @db.VarChar(35)
+  amount      Decimal                    @db.Decimal(30, 8)
+  opening     Decimal                    @db.Decimal(30, 8)
+  closing     Decimal                    @db.Decimal(30, 8)
+  order_id    String?                    @db.VarChar(50)
+  type        users_transactions_type
+  remarks     users_transactions_remarks
+  description String?                    @db.VarChar(500)
+  date_time   DateTime                   @default(now()) @db.DateTime(0)
 }
 
-enum currencies_status {
-  Active
-  Inactive
+model vip_levels {
+  id                Int      @id @default(autoincrement())
+  vip_level         Int
+  asset_volume_min  Decimal? @db.Decimal(20, 2)
+  asset_volume_max  Decimal? @db.Decimal(20, 2)
+  asset_holding_min Decimal? @db.Decimal(20, 2)
+  asset_holding_max Decimal? @db.Decimal(20, 2)
+  maker_fee         Decimal? @db.Decimal(5, 4)
+  taker_fee         Decimal? @db.Decimal(5, 4)
 }
 
-enum currencies_withdraw {
-  Active
-  Inactive
+model withdrawal_limit {
+  id                Int      @id @default(autoincrement())
+  currency_id       String   @db.VarChar(35)
+  withdraw_Limit_L0 Decimal  @db.Decimal(30, 8)
+  withdraw_Limit_L1 Decimal  @db.Decimal(30, 8)
+  withdraw_Limit_L2 Decimal  @db.Decimal(30, 8)
+  withdraw_Limit_L3 Decimal  @db.Decimal(30, 8)
+  created_at        DateTime @default(now()) @db.Timestamp(0)
 }
 
-enum currencies_deposit {
-  Active
-  Inactive
+model withdrawl_history {
+  id              Int                       @unique(map: "id") @default(autoincrement())
+  date            DateTime                  @db.DateTime(0)
+  user_id         String                    @db.VarChar(35)
+  coin_id         String                    @db.VarChar(35)
+  chain_id        Int
+  memo            String                    @db.VarChar(50)
+  address         String                    @db.VarChar(50)
+  destination_tag String                    @db.VarChar(50)
+  amount          Decimal                   @db.Decimal(20, 3)
+  fiat_amount     Decimal                   @db.Decimal(30, 8)
+  fees            Decimal                   @db.Decimal(30, 8)
+  final_amount    Decimal                   @db.Decimal(30, 8)
+  transaction_id  String?                   @db.VarChar(100)
+  status          withdrawl_history_status? @default(PENDING)
+  created_at      DateTime                  @default(now()) @db.Timestamp(0)
+
+  @@unique([coin_id, chain_id, date, user_id], map: "coin_id")
 }
 
-enum currencies_ext_withdraw {
-  Active
-  Inactive
-}
-
-enum chain_status {
-  Active
-  Inactive
-}
-
-enum buy_sell_type {
+enum buy_sell_pro_in_order_type {
   BUY
   SELL
 }
 
-enum deposit_history_status {
-  SUCCESS
-  PENDING
-  CANCELLED
+enum buy_sell_pro_limit_open_type {
+  BUY
+  SELL
 }
 
-enum withdrawl_history_status {
-  SUCCESS
-  PENDING
-  CANCELLED
-}
-
-enum buy_sell_order_type {
-  LIMIT
-  MARKET
-  STOP_LOSS_LIMIT
-  TAKE_PROFIT_LIMIT
-  OCO
-  STOP_LIMIT
-}
-
-enum crypto_pair_status {
-  ZERO
+enum user_wallet_evm_compatible {
   ONE
+  ZERO
+}
+
+enum user_bonus_history_type {
+  Cr
+  Dr
+}
+
+enum user_kyc_status {
+  auto_approved
+  auto_declined
+  manually_approved
+  manually_declined
+  needs_review
+  kyc_in_progress
+  user_cancelled
+  error
+}
+
+enum chains_evm_compatible {
+  ONE
+  ZERO
+}
+
+enum temp_email_changes_status {
+  PENDING
+  VERIFIED
+  EXPIRED
+  CANCELLED
+}
+
+enum chains_withdrawal_status {
+  active
+  inactive
 }
 
 enum currency_network_status {
@@ -621,9 +610,9 @@ enum currency_network_status {
   Inactive
 }
 
-enum chains_withdrawal_status {
-  active
-  inactive
+enum futures_deposit_withdrawl_type {
+  DEPOSIT
+  WITHDRAW
 }
 
 enum chains_deposit_status {
@@ -636,14 +625,16 @@ enum users_transactions_type {
   Dr
 }
 
-enum user_wallet_evm_compatible {
-  ONE
-  ZERO
+enum futures_deposit_withdrawl_status {
+  STATUS_UNKNOWN
+  SUCCESS
+  PENDING
+  FAILED
 }
 
-enum chains_evm_compatible {
-  ONE
-  ZERO
+enum futures_sub_acc_status {
+  Active
+  Inactive
 }
 
 enum users_transactions_remarks {
@@ -662,9 +653,9 @@ enum users_transactions_remarks {
   Stake
 }
 
-enum user_bonus_history_type {
-  Cr
-  Dr
+enum chains_status {
+  Active
+  Inactive
 }
 
 enum login_histories_application {
@@ -677,39 +668,49 @@ enum login_histories_member_type {
   Admin
 }
 
-enum temp_email_changes_status {
+enum currencies_status {
+  Active
+  Inactive
+}
+
+enum deposit_history_status {
+  SUCCESS
   PENDING
-  VERIFIED
-  EXPIRED
   CANCELLED
 }
 
-enum futures_deposit_withdrawl_type {
-  DEPOSIT
-  WITHDRAW
+enum buy_sell_pro_in_order_order_type {
+  LIMIT
+  MARKET
+  STOP_LOSS_LIMIT
+  TAKE_PROFIT_LIMIT
+  OCO
+  STOP_LIMIT
 }
 
-enum futures_deposit_withdrawl_status {
-  STATUS_UNKNOWN
+enum withdrawl_history_status {
   SUCCESS
   PENDING
-  FAILED
+  CANCELLED
 }
 
-enum user_kyc_status {
-  auto_approved
-  auto_declined
-  manually_approved
-  manually_declined
-  needs_review
-  kyc_in_progress
-  user_cancelled
-  error
+enum buy_sell_pro_limit_open_order_type {
+  LIMIT
+  MARKET
+  STOP_LOSS_LIMIT
+  TAKE_PROFIT_LIMIT
+  OCO
+  STOP_LIMIT
 }
 
 enum user_kyc_selfie_action {
   pass
   fail
+}
+
+enum futures_currencies_status {
+  Active
+  Inactive
 }
 
 enum user_kyc_id_front_action {
@@ -733,12 +734,27 @@ enum user_kyc_aml_action {
   fail
 }
 
-enum futures_sub_acc_status {
- ONE
- ZERO
+enum crypto_pair_status {
+  ZERO
+  ONE
 }
 
-enum futures_currencies_status {
-  ONE
-  ZERO
+enum user_isAuth {
+  Inactive
+  Active
+}
+
+enum currencies_withdraw {
+  Active
+  Inactive
+}
+
+enum currencies_deposit {
+  Active
+  Inactive
+}
+
+enum currencies_ext_withdraw {
+  Active
+  Inactive
 }

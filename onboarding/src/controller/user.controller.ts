@@ -588,9 +588,9 @@ export const getuserProfile = async (req: Request, res: Response) => {
     if (db_withdrawal_pass_status) {
       withdrawal_password = true;
     }
-// console.log('withdrawal_password', user)
+    // console.log('withdrawal_password', user)
     const maskedCode = maskCode(user[0]?.anti_phishing_code || "");
-  // console.log('withdrawal_password', withdrawal_password)
+    // console.log('withdrawal_password', withdrawal_password)
     const data = {
       name: user[0]?.name,
       email: user[0]?.email,
@@ -599,7 +599,7 @@ export const getuserProfile = async (req: Request, res: Response) => {
       status: user[0]?.status,
       withdrawal_password: withdrawal_password,
       anti_phishing_code: user[0]?.anti_phishing_code ? maskedCode : false,
-      timezone: user[0]?.timezone || 0,                           
+      timezone: user[0]?.timezone || 0,
       vip_level_url: "https://bitzup.com/assets/bitzup-vip-levels.pdf",
       termsAndConditions: "https://bitzup.com/assets/terms-of-use.html",
       privacyPolicy: "https://bitzup.com/assets/privacy-policy.html",
@@ -1524,7 +1524,12 @@ export const changeEmail = async (req: Request, res: Response) => {
 
       // Save new email temporarily in DB or cache (optional)
       await prisma.temp_email_changes.upsert({
-        where: {  user_id: user.user_id, status: "PENDING" }, // Prisma composite unique
+        where: {
+          user_id_status: {
+            user_id: user_id,
+            status: "PENDING",
+          },
+        }, // Prisma composite unique
         update: { new_email },
         create: { user_id: user.user_id, old_email: user.email, new_email },
       });
@@ -1538,7 +1543,7 @@ export const changeEmail = async (req: Request, res: Response) => {
 
     // Step 2: VERIFY & CONFIRM EMAIL CHANGE
     if (step === 2) {
-      const {password, new_email_otp, authenticator_code, device_type, device_info } = req.body;
+      const { password, new_email_otp, authenticator_code, device_type, device_info } = req.body;
 
       if (!new_email_otp || !authenticator_code || !password) {
         return res.status(200).send({
@@ -1609,13 +1614,12 @@ export const changeEmail = async (req: Request, res: Response) => {
       });
 
       // Delete temp record
-      await prisma.temp_email_changes.updateMany({
+      await prisma.temp_email_changes.delete({
         where: {
-          user_id: user.user_id,
-          status: "PENDING"
-        },
-        data: {
-          status: "VERIFIED",
+          user_id_status: {
+            user_id: user_id,
+            status: "PENDING",
+          },
         },
       });
 
@@ -1968,28 +1972,28 @@ export const getHypervergeCredentials = async (req: Request, res: Response) => {
     const encryptedApiID = CryptoJS.AES.encrypt(API_ID, config.encryptionKey).toString();
     const encryptedApiKey = CryptoJS.AES.encrypt(API_KEY, config.encryptionKey).toString();
 
-    const userKyc = await prisma.user_kyc.findFirst({ 
+    const userKyc = await prisma.user_kyc.findFirst({
       where: { user_id: userId }
     });
 
-      if (userKyc && (userKyc.status === 'auto_approved')) {
+    if (userKyc && (userKyc.status === 'auto_approved')) {
       console.log("KYC already auto approved");
       return res.status(200).send({ status: "0", message: "KYC Completed." });
     }
 
-    if (userKyc && ( userKyc.status === 'kyc_in_progress')) {
+    if (userKyc && (userKyc.status === 'kyc_in_progress')) {
       console.log("KYC already in progress");
       const hypervergeCredentials = {
         api_id: encryptedApiID,
         api_key: encryptedApiKey,
         transaction_id: userKyc.transaction_id,
       }
-      return res.status(200).send({ status: "1", data:hypervergeCredentials });
+      return res.status(200).send({ status: "1", data: hypervergeCredentials });
     }
-   
 
-     const transactionID = await generateUniqueId('kyc_', 15);
- 
+
+    const transactionID = await generateUniqueId('kyc_', 15);
+
     await prisma.user_kyc.create({
       data: {
         user_id: userId,
@@ -2013,21 +2017,21 @@ export const getHypervergeCredentials = async (req: Request, res: Response) => {
 
 
 const s3 = new AWS.S3({
-    endpoint: new AWS.Endpoint(config.s3endpoint),
-    accessKeyId: config.s3accessKeyId,   // your key
-    secretAccessKey: config.s3secretAccessKey, // your secret
+  endpoint: new AWS.Endpoint(config.s3endpoint),
+  accessKeyId: config.s3accessKeyId,   // your key
+  secretAccessKey: config.s3secretAccessKey, // your secret
 });
 
 
 const uploadToS3 = async (fileUrl: string, bucketName: string) => {
   try {
-   
+
 
     const response = await axios.get(fileUrl, { responseType: "arraybuffer" });
 
     // Get MIME type from response header
     const contentType = response.headers["content-type"] || "application/octet-stream";
-     console.log("Content Type:", contentType);
+    console.log("Content Type:", contentType);
     // // Guess extension from MIME type
     const extension = mime.extension(contentType) || "jpeg";
 
@@ -2052,14 +2056,11 @@ const uploadToS3 = async (fileUrl: string, bucketName: string) => {
 };
 
 
-
-
-
 export const hypervergeWebhook = async (req: Request, res: Response) => {
   try {
     const { transactionId } = req.body;
-   
-    const userKyc = await prisma.user_kyc.findFirst({ 
+
+    const userKyc = await prisma.user_kyc.findFirst({
       where: { transaction_id: transactionId }
     });
 
@@ -2079,13 +2080,13 @@ export const hypervergeWebhook = async (req: Request, res: Response) => {
       }
     );
 
- const apiResponse = response.data;
- console.log("Hyperverge API Response:", apiResponse);
+    const apiResponse = response.data;
+    console.log("Hyperverge API Response:", apiResponse);
     const { result } = apiResponse;
     const userDetails = result.userDetails || {};
 
     // 2. Upload images to your S3
-    let selfieUrl = null, frontUrl = null,backUrl = null;
+    let selfieUrl = null, frontUrl = null, backUrl = null;
 
     if (userDetails["SelfieImg(S3url)"]) {
       selfieUrl = await uploadToS3(
@@ -2108,41 +2109,41 @@ export const hypervergeWebhook = async (req: Request, res: Response) => {
       );
     }
 
-    
+
     // 2. Insert into DB
-   if(userKyc.status != "auto_approved"){ 
-    await prisma.user_kyc.update({
-      data: {
-        status: result.status,
-        document_type: result.userDetails?.Document_ID || null,
-        document_number: result.userDetails?.IdNumber || null,
-        full_name: result.userDetails?.FullName || null,
-        dob: result.userDetails?.DOB
-          ? new Date(
+    if (userKyc.status != "auto_approved") {
+      await prisma.user_kyc.update({
+        data: {
+          status: result.status,
+          document_type: result.userDetails?.Document_ID || null,
+          document_number: result.userDetails?.IdNumber || null,
+          full_name: result.userDetails?.FullName || null,
+          dob: result.userDetails?.DOB
+            ? new Date(
               result.userDetails.DOB.split("-").reverse().join("-")
             )
-          : null,
-        gender: result.userDetails?.Gender || null,
-        country: result.userDetails?.Country || null,
-        city: result.userDetails?.City || null,
-        selfie_url: selfieUrl || null,
-        front_img_url: frontUrl || null,
-        back_img_url: backUrl|| null,
-        selfie_action: result.userDetails?.SelfieAction || "fail",
-        id_front_action: result.userDetails?.IdFront_Action || "fail",
-        id_back_action: result.userDetails?.IdBack_Action || "fail",
-        face_match_action: result.userDetails?.FaceMatch_Action || "fail",
-        aml_action: result.userDetails?.AML_Action || "fail",
-        flags: result.flags ? JSON.stringify(result.flags) : "[]",
-        failure_reason: result.failureReason
-          ? JSON.stringify(result.failureReason)
-          : null,
-        raw_response: JSON.stringify(apiResponse),
-      },where:{
-        user_id: userKyc.user_id
-      }
-    });
-  }
+            : null,
+          gender: result.userDetails?.Gender || null,
+          country: result.userDetails?.Country || null,
+          city: result.userDetails?.City || null,
+          selfie_url: selfieUrl || null,
+          front_img_url: frontUrl || null,
+          back_img_url: backUrl || null,
+          selfie_action: result.userDetails?.SelfieAction || "fail",
+          id_front_action: result.userDetails?.IdFront_Action || "fail",
+          id_back_action: result.userDetails?.IdBack_Action || "fail",
+          face_match_action: result.userDetails?.FaceMatch_Action || "fail",
+          aml_action: result.userDetails?.AML_Action || "fail",
+          flags: result.flags ? JSON.stringify(result.flags) : "[]",
+          failure_reason: result.failureReason
+            ? JSON.stringify(result.failureReason)
+            : null,
+          raw_response: JSON.stringify(apiResponse),
+        }, where: {
+          user_id: userKyc.user_id
+        }
+      });
+    }
 
     res
       .status(200)

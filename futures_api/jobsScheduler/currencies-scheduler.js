@@ -35,7 +35,7 @@ async function updateTickers(tickers) {
   const rows = await pool.query(`
     SELECT symbol, last_price, volume_24h, change_24h
     FROM futures_currencies
-    WHERE status = 1
+    WHERE status = 'Active'
   `);
 
   const dbMap = Object.fromEntries(

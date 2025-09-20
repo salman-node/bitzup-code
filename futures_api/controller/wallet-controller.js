@@ -20,7 +20,7 @@ export const getBalance = async (req, resp) => {
     const modifiedCoin = coin?.toUpperCase();
 
     try {
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status: "0", message: "Account freezed or not found" });
@@ -64,13 +64,39 @@ export const getBalance = async (req, resp) => {
     }
 };
 
+// await connection.execute(`
+//     INSERT INTO users_transactions (
+//       user_id,
+//       coin_id,
+//       amount,
+//       opening,
+//       closing,
+//       order_id,
+//       type,
+//       remarks,
+//       description
+//     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+//   `, [
+//     user_id,
+//     currency_id,
+//     amount,
+//     balance.toString(),
+//     Big(balance).plus(newTotal).toString(),
+//     id.toString(),
+//     "Cr",
+//     "Stake",
+//     `Staked ${balance} of ${currency_id}`
+//   ]);
+
+// }
+
 export const depositToSubAcc = async (req, res) => {
     const { coin, amount } = req.body;
     const { user_id } = req.user;
 
     const transfer_id = uuidv4();
 
-    const queryFetch = `Select account_id from futures_sub_acc where user_id = ? AND status = 1`;
+    const queryFetch = `Select account_id from futures_sub_acc where user_id = ? AND status = 'Active'`;
     const rows = await pool.query(queryFetch, [user_id]);
 
     if (rows.length === 0) {
@@ -142,7 +168,7 @@ export const withdrawFromSubAcc = async (req, res) => {
 
     const transfer_id = uuidv4();
 
-    const queryFetch = `Select account_id from futures_sub_acc where user_id = ? AND status = 1`;
+    const queryFetch = `Select account_id from futures_sub_acc where user_id = ? AND status = 'Active'`;
     const rows = await pool.query(queryFetch, [user_id]);
 
     if (rows.length === 0) {

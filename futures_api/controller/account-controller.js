@@ -153,7 +153,7 @@ export const getMarginMode = async (req, resp) => {
     try {
         const { user_id } = req.user;
 
-        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 1`, [user_id]);
+        const rows = await pool.query(`Select api_key,api_secret from futures_sub_acc where user_id = ? AND status = 'Active'`, [user_id]);
 
         if (rows.length === 0) {
             return resp.status(200).json({ status : "0", message: "Account freezed or not found" });

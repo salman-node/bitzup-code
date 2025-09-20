@@ -46,12 +46,12 @@ route.post("/get-closed-pnl",verifyUser,closedPnlLimiter40,validateGetTradeHisto
 route.post("/get-balance",verifyUser,walletBalanceLimiter40,validateGetBalance,getBalance); // max = 50/sec
 
 // Market Api Routes
+route.get("/check-favorite",verifyUser,checkFavorite);
+route.post("/add-favorite",verifyUser,validateAddFavorite,addFavorite);
 route.get("/get-curr-data",getCurrData);
 route.get("/get-all-curr-data",getAllCurrData);
 route.get("/get-futures-currencies",getFuturesCurrencies);
 route.get("/get-fav-currencies",verifyUser,getFavCurrencies);
-route.get("/check-favorite",verifyUser,checkFavorite);
-route.post("/add-favorite",verifyUser,validateAddFavorite,addFavorite);
 route.get("/market-settings",marketSettings);
 route.get("/get-fee-rate",feeRateLimiter10,getFeeRate);
 route.post("/estimate-liquidation-price",validateEstLiquidatePrice,estimateLiquidationPrice);
