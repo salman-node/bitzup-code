@@ -34,7 +34,7 @@ async function updateUserVipLevels() {
       const now = new Date();
 
       const [rows] = await connection.execute(
-      `SELECT estimate_holdings_usd FROM user WHERE user_id = ?`,
+      `SELECT estimate_holdings_usd FROM users WHERE user_id = ?`,
       [userId]
     );
 

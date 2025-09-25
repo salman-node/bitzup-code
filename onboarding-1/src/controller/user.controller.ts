@@ -5,7 +5,7 @@ import { getIplocation } from "../utility/activity.log";
 import { randomBytes } from "crypto";
 import config from "../config/defaults";
 import speakeasy from "speakeasy";
-import { globalPrisma,shardPrisma } from "../config/prisma.client";
+import { globalPrisma, shardPrisma } from "../config/prisma.client";
 import { IClientInfo, IUser, IUserPartial } from "../types/models.types";
 import { blockedDomains } from "../utility/disposableMail";
 import axios from "axios";
@@ -162,25 +162,28 @@ export const signUp = async (req: Request, res: Response) => {
         uid: generate9DigitUID()
       },
     });
+    console.log('user created')
 
     if (source.toUpperCase() === "APP") {
-      await globalPrisma.$queryRaw`
-      UPDATE users SET fcm_token = ${fcm_token}
-      WHERE user_id=${user_id};
-    `;
+      await globalPrisma.users.update({
+    where: { user_id: String(user_id) },
+    data: { fcm_token }
+  });
     }
-
+console.log('fcm token updated') 
     const token = await getToken(user_id);
 
     //update token in db
-    await globalPrisma.$queryRaw`
-    UPDATE users SET token = ${token},
-    login_count = 0,
-    otp_count = 0,
-    lockout_time = NULL
-    WHERE user_id=${user_id};
-  `;
-
+  await globalPrisma.users.update({
+  where: { user_id: String(user_id) },
+  data: {
+    token,
+    login_count: 0,
+    otp_count: 0,
+    lockout_time: null
+  }
+});
+console.log('token updated')
     await globalPrisma.user_bonus.create({
       data: {
         user_id: user_id,
@@ -189,7 +192,7 @@ export const signUp = async (req: Request, res: Response) => {
         valid_till: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
       },
     });
-
+console.log('user bonus created')
     await globalPrisma.user_bonus_history.create({
       data: {
         user_id: user_id,
@@ -198,7 +201,7 @@ export const signUp = async (req: Request, res: Response) => {
         description: JSON.stringify('Joining Bonus')
       }
     })
-
+console.log('user bonus history created')
     await createActivityLog({
       user_id: user_id,
       ip_address: ip_address ?? "",
@@ -208,7 +211,7 @@ export const signUp = async (req: Request, res: Response) => {
       location: result?.location ?? "",
     });
 
-
+console.log('activity log created')
     const ipLocation: string = await getIplocation(ip_address);
 
     if (referral_id) {
@@ -219,7 +222,7 @@ export const signUp = async (req: Request, res: Response) => {
         }
       })
     }
-
+console.log('referral created')
     await createActivityLog({
       user_id: user_id,
       ip_address: ip_address ?? "",
@@ -230,7 +233,7 @@ export const signUp = async (req: Request, res: Response) => {
     });
 
     // await RegisterUserEmail(email, name);
-
+console.log('register email done')
     return res.status(200).send({
       status: "1",
       login: "yes",
@@ -557,58 +560,61 @@ export const logIn = async (req: Request, res: Response) => {
 export const getuserProfile = async (req: Request, res: Response) => {
   try {
     const { user_id } = req.body.user;
+    console.log('getuserProfile', user_id)
     if (!user_id) {
       return res.status(200).send({ status: "0", message: "User not found" });
     }
 
 
-    const user: any = await globalPrisma.$queryRaw`
-       SELECT 
-         u.name,
-         u.email,
-         u.vip_level,
-         u.uid,
-         u.withdrawal_password,
-         c.timezone_utc as timezone,
-         u.status,
-         u.fcm_token,
-         u.anti_phishing_code
-       FROM 
-         user u
-       JOIN 
-         countries c ON u.country = c.id
-       WHERE 
-         u.user_id = ${user_id}
-     `;
+    const user = await globalPrisma.users.findUnique({
+      where: { user_id: String(user_id) },
+      select: {
+        name: true,
+        email: true,
+        vip_level: true,
+        uid: true,
+        withdrawal_password: true,
+        status: true,
+        fcm_token: true,
+        anti_phishing_code: true
+      }
+    });
+
     if (!user) {
       return res.status(200).send({ status: "0", message: "User found dead." });
     }
-    const db_withdrawal_pass_status = user[0]?.withdrawal_password;
+
+    const db_withdrawal_pass_status = user?.withdrawal_password;
+    console.log('db_withdrawal_pass_status', db_withdrawal_pass_status)
     let withdrawal_password = false;
     if (db_withdrawal_pass_status) {
       withdrawal_password = true;
     }
-// console.log('withdrawal_password', user)
-    const maskedCode = maskCode(user[0]?.anti_phishing_code || "");
-  // console.log('withdrawal_password', withdrawal_password)
+    // console.log('withdrawal_password', user)
+    const maskedCode = maskCode(user?.anti_phishing_code || "");
+    // console.log('withdrawal_password', withdrawal_password)
     const data = {
-      name: user[0]?.name,
-      email: user[0]?.email,
-      uid: user[0]?.uid,
-      vip_level: user[0]?.vip_level || 0,
-      status: user[0]?.status,
+      name: user?.name,
+      email: user?.email,
+      uid: user?.uid,
+      vip_level: user?.vip_level || 0,
+      status: user?.status,
       withdrawal_password: withdrawal_password,
-      anti_phishing_code: user[0]?.anti_phishing_code ? maskedCode : false,
-      timezone: user[0]?.timezone || 0,                           
+      anti_phishing_code: user?.anti_phishing_code ? maskedCode : false,
       vip_level_url: "https://bitzup.com/assets/bitzup-vip-levels.pdf",
       termsAndConditions: "https://bitzup.com/assets/terms-of-use.html",
       privacyPolicy: "https://bitzup.com/assets/privacy-policy.html",
       amlPolicy: "https://bitzup.com/assets/aml-cft-policy.html"
     };
 
+    console.log('data', data)
 
+    const safeData = {
+      ...data,
+      uid: data.uid?.toString()
+    };
 
-    return res.status(200).send({ status: "1", data: data });
+    return res.status(200).json({ status: "1", data: safeData });
   } catch (err) {
     console.log(err);
     res.status(500).json({ status: "3", message: (err as Error).message });
@@ -1994,13 +2000,22 @@ export const getHypervergeCredentials = async (req: Request, res: Response) => {
 
     const transactionID = await generateUniqueId('kyc_', 15);
 
-    await globalPrisma.user_kyc.create({
-      data: {
-        user_id: userId,
-        transaction_id: transactionID,
-        status: 'kyc_in_progress'
-      },
-    });
+    
+ await globalPrisma.user_kyc.upsert({
+  where: { user_id: userId }, // requires `user_id` to be @unique in schema
+  update: {
+    transaction_id: transactionID,
+    status: 'kyc_in_progress',
+    updated_at: new Date()
+  },
+  create: {
+    user_id: userId,
+    transaction_id: transactionID,
+    status: 'kyc_in_progress',
+    created_at: new Date(),
+    updated_at: new Date()
+  }
+});
 
     const hypervergeCredentials = {
       api_id: encryptedApiID,
@@ -2017,21 +2032,21 @@ export const getHypervergeCredentials = async (req: Request, res: Response) => {
 
 
 const s3 = new AWS.S3({
-    endpoint: new AWS.Endpoint(config.s3endpoint),
-    accessKeyId: config.s3accessKeyId,   // your key
-    secretAccessKey: config.s3secretAccessKey, // your secret
+  endpoint: new AWS.Endpoint(config.s3endpoint),
+  accessKeyId: config.s3accessKeyId,   // your key
+  secretAccessKey: config.s3secretAccessKey, // your secret
 });
 
 
 const uploadToS3 = async (fileUrl: string, bucketName: string) => {
   try {
-   
+
 
     const response = await axios.get(fileUrl, { responseType: "arraybuffer" });
 
     // Get MIME type from response header
     const contentType = response.headers["content-type"] || "application/octet-stream";
-     console.log("Content Type:", contentType);
+    console.log("Content Type:", contentType);
     // // Guess extension from MIME type
     const extension = mime.extension(contentType) || "jpeg";
 

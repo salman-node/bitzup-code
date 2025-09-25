@@ -27,11 +27,11 @@ import {
 } from '../controller/user.controller';
 import { verifyUser } from '../middleware/authentication';
 import { sendEmailOtp, sendOTP } from '../controller/otp.controller';
-import { onboardingLimiter,loginLimiter } from '../middleware/rateLimit';
+import { onboardingLimiter } from '../middleware/rateLimit';
 
 
-router.post('/signup',onboardingLimiter, signUp);
-router.post('/login',loginLimiter,logIn);  
+router.post('/signup', signUp);
+router.post('/login',logIn);  
 router.get('/getUserProfile', onboardingLimiter,verifyUser , getuserProfile); 
 router.get('/getReferralCodeURl', onboardingLimiter,verifyUser , getReferralCodeURl);
 router.get('/getUserActivity',onboardingLimiter, verifyUser , getUserActivity);

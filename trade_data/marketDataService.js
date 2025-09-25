@@ -26,30 +26,15 @@ app.use(cors({
   optionsSuccessStatus: 200,
 }));
 
-// const limiter = rateLimit({
-//   windowMs: 1 * 60 * 1000, // 1 minutes
-//   max: 50*2, // limit each IP to 100 requests per windowMs
-//   handler: (req, res, next) => {
-//     res.status(429).send('You have exceeded the rate limit!');
-//   },
-//   message: 'You have exceeded the rate limit!',
-//   headers: {
-//     'Retry-After': 60, // 1 minute
-//   },
-// });
-
-// Apply the rate limiter to all routes
-// app.use(limiter);
-
 
 app.get('/exchangeinfo', async (req, res) => {
   try {
-    const cacheKey = 'market_summary';
-    const cached = await redisClient.get(cacheKey);
-    if (cached) {
-      console.log("✅ Redis hit: summary");
-      return res.status(200).json(JSON.parse(cached));
-    }
+    // const cacheKey = 'market_summary';
+    // const cached = await redisClient.get(cacheKey);
+    // if (cached) {
+    //   console.log("✅ Redis hit: summary");
+    //   return res.status(200).json(JSON.parse(cached));
+    // }
     console.log('from db')
     // Fetch data from DB
     const ICON_BASE_URL = process.env.PAIR_ICON_BASE_URL || 'https://bitzupicons.blr1.cdn.digitaloceanspaces.com/';
@@ -184,7 +169,7 @@ LIMIT 10`;
     };
 
 
-    await redisClient.setEx(cacheKey, 900, JSON.stringify(result));
+    // await redisClient.setEx(cacheKey, 900, JSON.stringify(result));
 
     return res.status(200).json(result);
 

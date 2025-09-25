@@ -1,12 +1,29 @@
 const axios = require("axios");
-const mysql = require("mysql2/promise");
+const { Pool } = require("pg");
 
-const pool = mysql.createPool({
-  host: "10.236.2.140",
-  user: "bitzup_crypto_user",
-  password: "shjghy167827HJG8H9Pr",
-  database: "bitzup_crypto_db",
-  connectionLimit: 10
+require('dotenv').config();
+
+console.log({
+  host: process.env.pghost,
+  user: process.env.pguser,
+  password: process.env.pgpassword,
+  database: process.env.pgdatabaseglobal,
+  port: 5432,
+  max: 10, // same as connectionLimit
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 20000
+})
+
+// PostgreSQL connection pool
+const pool = new Pool({
+  host: process.env.pghost,
+  user: process.env.pguser,
+  password: process.env.pgpassword,
+  database: process.env.pgdatabaseglobal,
+  port: 5432,
+  max: 10, // same as connectionLimit
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 20000
 });
 
 function safeNumber(value) {
@@ -22,8 +39,9 @@ async function updateExchangePrices(apiId, apiUrl, transformFn) {
   try {
     const res = await axios.get(apiUrl, { timeout: 5000 });
     const data = transformFn(res.data);
+
     if (apiId === "bitget") {
-      const logSymbols = ["DAIUSDT", "USDEUSDT", "RLUSDUSD", "FTNUSDT", "TUSDUSDT", 'DEUSDUSDT'];
+      const logSymbols = ["DAIUSDT", "USDEUSDT", "RLUSDUSD", "FTNUSDT", "TUSDUSDT", "DEUSDUSDT"];
       data.forEach(({ symbol, change }) => {
         if (logSymbols.includes(symbol.toUpperCase())) {
           console.log(`[Bitget] ${symbol} change_in_price:`, change);
@@ -55,12 +73,11 @@ async function updateExchangePrices(apiId, apiUrl, transformFn) {
         current_price = CASE pair_symbol ${priceCase.join(" ")} END,
         volume = CASE pair_symbol ${volCase.join(" ")} END,
         change_in_price = CASE pair_symbol ${changeCase.join(" ")} END
-      WHERE api_id = ? AND pair_symbol IN (${whereList.join(",")})
+      WHERE api_id = $1 AND pair_symbol IN (${whereList.join(",")})
     `;
 
     await pool.query(query, [apiId]);
     console.log(`✅ ${apiId} prices updated (${data.length} pairs)`);
-
   } catch (err) {
     console.error(`❌ Error updating ${apiId} prices:`, err.message);
   }
@@ -68,21 +85,27 @@ async function updateExchangePrices(apiId, apiUrl, transformFn) {
 
 async function updatePrices() {
   await Promise.all([
-    updateExchangePrices("binance", "https://api.binance.com/api/v3/ticker/24hr", (raw) =>
-      raw.map(t => ({
-        symbol: t.symbol,
-        price: t.lastPrice,
-        volume: t.quoteVolume,
-        change: t.priceChangePercent
-      }))
+    updateExchangePrices(
+      "binance",
+      "https://api.binance.com/api/v3/ticker/24hr",
+      (raw) =>
+        raw.map((t) => ({
+          symbol: t.symbol,
+          price: t.lastPrice,
+          volume: t.quoteVolume,
+          change: t.priceChangePercent
+        }))
     ),
-    updateExchangePrices("bitget", "https://api.bitget.com/api/spot/v1/market/tickers", (raw) =>
-      (raw?.data || []).map(t => ({
-        symbol: t.symbol,
-        price: t.close,
-        volume: t.quoteVol,
-        change: t.change
-      }))
+    updateExchangePrices(
+      "bitget",
+      "https://api.bitget.com/api/spot/v1/market/tickers",
+      (raw) =>
+        (raw?.data || []).map((t) => ({
+          symbol: t.symbol,
+          price: t.close,
+          volume: t.quoteVol,
+          change: t.change
+        }))
     )
   ]);
 }
@@ -90,6 +113,7 @@ async function updatePrices() {
 // Run every 5s
 setInterval(updatePrices, 5000);
 updatePrices();
+
 
 
 

@@ -328,7 +328,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\dell\\Desktop\\salman\\bitzup-code\\bitzup-code\\trade_api\\src\\prisma\\shard\\prisma\\shard-client",
+      "value": "/home/ubuntu/bitzup/trade_api1/src/prisma/shard/prisma/shard-client",
       "fromEnvVar": null
     },
     "config": {
@@ -337,16 +337,16 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "windows",
+        "value": "debian-openssl-3.0.x",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\dell\\Desktop\\salman\\bitzup-code\\bitzup-code\\trade_api\\src\\prisma\\shard\\prisma\\schema.prisma",
+    "sourceFilePath": "/home/ubuntu/bitzup/trade_api1/src/prisma/shard/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
-    "rootEnvPath": "../../../../../.env"
+    "rootEnvPath": null
   },
   "relativePath": "..",
   "clientVersion": "6.16.2",

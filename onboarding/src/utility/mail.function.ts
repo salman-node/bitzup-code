@@ -32,6 +32,7 @@ const sendEmail = async (
   };
 
   try {
+    console.log(' api key', BREVO_API_KEY);
     const response = await axios.post(
       'https://api.brevo.com/v3/smtp/email',
       payload,

@@ -105,7 +105,7 @@ export const placeBuyOrder = async (req: any, res: any) => {
       TradeAccount,
       api_id
     } = reqBody;
-
+console.log('reqBody', api_id, TradeAccount)
     const { user_id } = req.body.user;
 
     if (order_type.toUpperCase() == "LIMIT") {
@@ -182,7 +182,7 @@ export const placeBuyOrder = async (req: any, res: any) => {
     try {
       userBalance = await shardPrisma.$transaction(async (tx) => {
         const [userBalanceRecord]: any = await tx.$queryRawUnsafe(
-          `SELECT current_balance FROM balances WHERE user_id = ? AND currency_id = ? FOR UPDATE`,
+          `SELECT current_balance FROM balances WHERE user_id = $1 AND currency_id = $2  FOR UPDATE`,
           user_id,
           quote_asset_id
         );
@@ -538,7 +538,7 @@ export const placeSellOrder = async (req: any, res: any) => {
       userBalance = await shardPrisma.$transaction(async (tx) => {
         // 🔒 Lock the balance row explicitly
         const [userAssetBalance]: any = await tx.$queryRawUnsafe(
-          `SELECT current_balance FROM balances WHERE user_id = ? AND currency_id = ? FOR UPDATE`,
+          `SELECT current_balance FROM balances WHERE user_id = $1 AND currency_id = $2 FOR UPDATE`,
           user_id,
           base_asset_id
         );
@@ -884,7 +884,7 @@ export const placeBuyStopLimit = async (req: any, res: any) => {
       userBalance = await shardPrisma.$transaction(async (tx) => {
         // 🔒 Lock the balance row for quote asset
         const [userAssetBalance]: any = await tx.$queryRawUnsafe(
-          `SELECT current_balance FROM balances WHERE user_id = ? AND currency_id = ? FOR UPDATE`,
+          `SELECT current_balance FROM balances WHERE user_id = $1 AND currency_id = $2 FOR UPDATE`,
           user_id,
           quote_asset_id
         );
@@ -1241,7 +1241,7 @@ export const placeSellStopLimit = async (req: any, res: any) => {
       userBalance = await shardPrisma.$transaction(async (tx) => {
         // 🔒 Lock base asset balance row
         const [userAssetBalance]: any = await tx.$queryRawUnsafe(
-          `SELECT current_balance FROM balances WHERE user_id = ? AND currency_id = ? FOR UPDATE`,
+          `SELECT current_balance FROM balances WHERE user_id = $1 AND currency_id = $2 FOR UPDATE`,
           user_id,
           base_asset_id
         );

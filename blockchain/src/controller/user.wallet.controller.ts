@@ -26,7 +26,7 @@ export const getBuySellBalance = async (req: Request, res: Response) => {
   try {
     const { user_id: user_id } = req.body.user;
     const { pair_id } = req.body;
-
+console.log('user_id', user_id, 'pair_id', pair_id)
     if (!pair_id) {
       return res.status(400).json({
         status: "3",
@@ -50,7 +50,7 @@ export const getBuySellBalance = async (req: Request, res: Response) => {
     }
 
     const bal_data: any = await get_pair_data(pair_id, user_id);
-
+console.log('bal_data', bal_data) 
     // send fetched data to user
     return res.status(200).json({
       status: "1",
@@ -107,7 +107,7 @@ export const getCurrencyBalance = async (req: Request, res: Response) => {
         data: { balance: 0 },
       });
     }
-
+    
     return res.status(200).json({
       status: "1",
       data: { balance: balanceData.current_balance },
@@ -200,6 +200,7 @@ export const getAllBuySellOrder = async (req: Request, res: Response) => {
         date_time: formatDate(item.date_time), // Format date
       };
     });
+    console.log('resultWithIcon', resultWithIcon)
     // send fetched data to user
     return res.status(200).json({
       status: "1",

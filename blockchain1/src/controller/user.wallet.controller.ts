@@ -26,7 +26,7 @@ export const getBuySellBalance = async (req: Request, res: Response) => {
   try {
     const { user_id: user_id } = req.body.user;
     const { pair_id } = req.body;
-
+console.log('pair_id', pair_id)
     if (!pair_id) {
       return res.status(400).json({
         status: "3",
@@ -40,7 +40,7 @@ export const getBuySellBalance = async (req: Request, res: Response) => {
         message: "You are not authorized or user not present",
       });
     }
-
+console.log('validateIntegerStringOnly(pair_id.toString())', validateIntegerStringOnly(pair_id.toString()))
     const validatePairId = validateIntegerStringOnly(pair_id.toString())
     if (validatePairId) {
       return res.status(200).json({
@@ -48,21 +48,21 @@ export const getBuySellBalance = async (req: Request, res: Response) => {
         message: "Invalid pair id.",
       });
     }
-
+console.log('before get_pair_data')
     const bal_data: any = await get_pair_data(pair_id, user_id);
-
+console.log('bal_data', bal_data)
     // send fetched data to user
     return res.status(200).json({
       status: "1",
       data: {
-        quote_balance: bal_data[0].quote_asset_balance ?? 0,
-        base_balance: bal_data[0].base_asset_balance ?? 0,
-        qty_decimal: bal_data[0].qty_decimal,
-        price_decimal: bal_data[0].price_decimal,
-        min_base: bal_data[0].min_base_qty,
-        max_base: bal_data[0].max_base_qty,
-        min_quote: bal_data[0].min_quote_qty,
-        max_quote: bal_data[0].max_quote_qty
+        quote_balance: bal_data.quote_asset_balance ?? 0,
+        base_balance: bal_data.base_asset_balance ?? 0,
+        qty_decimal: bal_data.qty_decimal,
+        price_decimal: bal_data.price_decimal,
+        min_base: bal_data.min_base_qty,
+        max_base: bal_data.max_base_qty,
+        min_quote: bal_data.min_quote_qty,
+        max_quote: bal_data.max_quote_qty
       },
     });
   } catch (err: any) {
@@ -142,7 +142,7 @@ export function formatDate(timestamp: BigInt | number): string {
 export const getAllBuySellOrder = async (req: Request, res: Response) => {
   const { user_id: user_id } = req.body.user;
   const  {pair_id}  = req.query
-  console.log('pair_id', pair_id)
+  console.log('pair_id12', pair_id)
   try {
     // remove symbol,order type
     if (!user_id) {
@@ -153,7 +153,7 @@ export const getAllBuySellOrder = async (req: Request, res: Response) => {
     }
 
     let result: IBuySellOrder[];
-
+console.log('pair_id', 1)
     if (pair_id !== undefined && pair_id !== null && pair_id !== "") {
       const validatePairId = validateIntegerStringOnly(pair_id.toString())
       if (validatePairId) {
@@ -163,13 +163,35 @@ export const getAllBuySellOrder = async (req: Request, res: Response) => {
           message: "Invalid pair id.",
         });
       }
+      console.log(2)
       result = await globalPrisma.$queryRaw`
-    SELECT cur.symbol as fee_symbol,bs.id,cc.icon,bs.fee_currency,cc.pair_symbol,bs.type,bs.stop_limit_price,bs.order_price,bs.base_quantity,bs.quote_quantity,bs.executed_quote_quantity,bs.final_amount,bs.executed_base_quantity,bs.status,bs.order_type,bs.buy_sell_fees as fees,bs.created_at as date_time,bs.order_id 
-    FROM buy_sell_pro_limit_open AS bs    
-    JOIN crypto_pair AS cc ON bs.pair_id=cc.id
-    LEFT JOIN 
-    currencies AS cur ON bs.fee_currency = cur.currency_id
-    WHERE bs.user_id=${user_id} and bs.pair_id=${pair_id} and bs.status IN ("FILLED", "CANCELLED")  Order by bs.id DESC;`;
+  SELECT 
+    cur.symbol as fee_symbol,
+    bs.id,
+    cc.icon,
+    bs.fee_currency,
+    cc.pair_symbol,
+    bs.type,
+    bs.stop_limit_price,
+    bs.order_price,
+    bs.base_quantity,
+    bs.quote_quantity,
+    bs.executed_quote_quantity,
+    bs.final_amount,
+    bs.executed_base_quantity,
+    bs.status,
+    bs.order_type,
+    bs.buy_sell_fees as fees,
+    bs.created_at as date_time,
+    bs.order_id 
+  FROM buy_sell_pro_limit_open AS bs
+  JOIN crypto_pair AS cc ON bs.pair_id = cc.id
+  LEFT JOIN currencies AS cur ON bs.fee_currency = cur.currency_id
+  WHERE bs.user_id = ${user_id} 
+    AND bs.pair_id = ${Number(pair_id)} 
+    AND bs.status IN ('FILLED', 'CANCELLED')
+  ORDER BY bs.id DESC;
+`;
 
       const resultWithIcon = result.map((item: IBuySellOrder) => {
         return {
@@ -178,6 +200,7 @@ export const getAllBuySellOrder = async (req: Request, res: Response) => {
           date_time: formatDate(item.date_time), // Format date
         };
       });
+      console.log('resultWithIcon', resultWithIcon) 
       // send fetched data to user
       return res.status(200).json({
         status: "1",
@@ -192,7 +215,7 @@ export const getAllBuySellOrder = async (req: Request, res: Response) => {
     LEFT JOIN 
     currencies AS cur ON bs.fee_currency = cur.currency_id
     WHERE bs.user_id=${user_id} and bs.status IN ("FILLED", "CANCELLED")  Order by bs.id DESC;`;
-
+console.log('result2', result)
     const resultWithIcon = result.map((item: IBuySellOrder) => {
       return {
         ...item,
@@ -200,6 +223,8 @@ export const getAllBuySellOrder = async (req: Request, res: Response) => {
         date_time: formatDate(item.date_time), // Format date
       };
     });
+
+    console.log('resultWithIcon', resultWithIcon)
     // send fetched data to user
     return res.status(200).json({
       status: "1",
@@ -345,7 +370,6 @@ export const getAllCurrenciesBalance = async (req: Request, res: Response) => {
         estimate_holdings_usd: usdtInvestedSum,
       },
     });
-
 
     return res.status(200).json({
       status: "1",

@@ -33,6 +33,7 @@ const getBuySellBalance = (req, res) => __awaiter(void 0, void 0, void 0, functi
     try {
         const { user_id: user_id } = req.body.user;
         const { pair_id } = req.body;
+        console.log('pair_id', pair_id);
         if (!pair_id) {
             return res.status(400).json({
                 status: "3",
@@ -45,6 +46,7 @@ const getBuySellBalance = (req, res) => __awaiter(void 0, void 0, void 0, functi
                 message: "You are not authorized or user not present",
             });
         }
+        console.log('validateIntegerStringOnly(pair_id.toString())', (0, utility_functions_1.validateIntegerStringOnly)(pair_id.toString()));
         const validatePairId = (0, utility_functions_1.validateIntegerStringOnly)(pair_id.toString());
         if (validatePairId) {
             return res.status(200).json({
@@ -52,19 +54,21 @@ const getBuySellBalance = (req, res) => __awaiter(void 0, void 0, void 0, functi
                 message: "Invalid pair id.",
             });
         }
+        console.log('before get_pair_data');
         const bal_data = yield (0, db_query_1.get_pair_data)(pair_id, user_id);
+        console.log('bal_data', bal_data);
         // send fetched data to user
         return res.status(200).json({
             status: "1",
             data: {
-                quote_balance: (_a = bal_data[0].quote_asset_balance) !== null && _a !== void 0 ? _a : 0,
-                base_balance: (_b = bal_data[0].base_asset_balance) !== null && _b !== void 0 ? _b : 0,
-                qty_decimal: bal_data[0].qty_decimal,
-                price_decimal: bal_data[0].price_decimal,
-                min_base: bal_data[0].min_base_qty,
-                max_base: bal_data[0].max_base_qty,
-                min_quote: bal_data[0].min_quote_qty,
-                max_quote: bal_data[0].max_quote_qty
+                quote_balance: (_a = bal_data.quote_asset_balance) !== null && _a !== void 0 ? _a : 0,
+                base_balance: (_b = bal_data.base_asset_balance) !== null && _b !== void 0 ? _b : 0,
+                qty_decimal: bal_data.qty_decimal,
+                price_decimal: bal_data.price_decimal,
+                min_base: bal_data.min_base_qty,
+                max_base: bal_data.max_base_qty,
+                min_quote: bal_data.min_quote_qty,
+                max_quote: bal_data.max_quote_qty
             },
         });
     }
@@ -140,7 +144,7 @@ function formatDate(timestamp) {
 const getAllBuySellOrder = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const { user_id: user_id } = req.body.user;
     const { pair_id } = req.query;
-    console.log('pair_id', pair_id);
+    console.log('pair_id12', pair_id);
     try {
         // remove symbol,order type
         if (!user_id) {
@@ -150,6 +154,7 @@ const getAllBuySellOrder = (req, res) => __awaiter(void 0, void 0, void 0, funct
             });
         }
         let result;
+        console.log('pair_id', 1);
         if (pair_id !== undefined && pair_id !== null && pair_id !== "") {
             const validatePairId = (0, utility_functions_1.validateIntegerStringOnly)(pair_id.toString());
             if (validatePairId) {
@@ -159,16 +164,39 @@ const getAllBuySellOrder = (req, res) => __awaiter(void 0, void 0, void 0, funct
                     message: "Invalid pair id.",
                 });
             }
+            console.log(2);
             result = yield prisma_client_1.globalPrisma.$queryRaw `
-    SELECT cur.symbol as fee_symbol,bs.id,cc.icon,bs.fee_currency,cc.pair_symbol,bs.type,bs.stop_limit_price,bs.order_price,bs.base_quantity,bs.quote_quantity,bs.executed_quote_quantity,bs.final_amount,bs.executed_base_quantity,bs.status,bs.order_type,bs.buy_sell_fees as fees,bs.created_at as date_time,bs.order_id 
-    FROM buy_sell_pro_limit_open AS bs    
-    JOIN crypto_pair AS cc ON bs.pair_id=cc.id
-    LEFT JOIN 
-    currencies AS cur ON bs.fee_currency = cur.currency_id
-    WHERE bs.user_id=${user_id} and bs.pair_id=${pair_id} and bs.status IN ("FILLED", "CANCELLED")  Order by bs.id DESC;`;
+  SELECT 
+    cur.symbol as fee_symbol,
+    bs.id,
+    cc.icon,
+    bs.fee_currency,
+    cc.pair_symbol,
+    bs.type,
+    bs.stop_limit_price,
+    bs.order_price,
+    bs.base_quantity,
+    bs.quote_quantity,
+    bs.executed_quote_quantity,
+    bs.final_amount,
+    bs.executed_base_quantity,
+    bs.status,
+    bs.order_type,
+    bs.buy_sell_fees as fees,
+    bs.created_at as date_time,
+    bs.order_id 
+  FROM buy_sell_pro_limit_open AS bs
+  JOIN crypto_pair AS cc ON bs.pair_id = cc.id
+  LEFT JOIN currencies AS cur ON bs.fee_currency = cur.currency_id
+  WHERE bs.user_id = ${user_id} 
+    AND bs.pair_id = ${Number(pair_id)} 
+    AND bs.status IN ('FILLED', 'CANCELLED')
+  ORDER BY bs.id DESC;
+`;
             const resultWithIcon = result.map((item) => {
                 return Object.assign(Object.assign({}, item), { icon: `${defaults_2.default.ICON_URL}${item.icon}`, date_time: formatDate(item.date_time) });
             });
+            console.log('resultWithIcon', resultWithIcon);
             // send fetched data to user
             return res.status(200).json({
                 status: "1",
@@ -182,9 +210,11 @@ const getAllBuySellOrder = (req, res) => __awaiter(void 0, void 0, void 0, funct
     LEFT JOIN 
     currencies AS cur ON bs.fee_currency = cur.currency_id
     WHERE bs.user_id=${user_id} and bs.status IN ("FILLED", "CANCELLED")  Order by bs.id DESC;`;
+        console.log('result2', result);
         const resultWithIcon = result.map((item) => {
             return Object.assign(Object.assign({}, item), { icon: `${defaults_2.default.ICON_URL}${item.icon}`, date_time: formatDate(item.date_time) });
         });
+        console.log('resultWithIcon', resultWithIcon);
         // send fetched data to user
         return res.status(200).json({
             status: "1",

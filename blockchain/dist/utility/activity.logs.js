@@ -12,14 +12,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getIplocation = exports.createActivityLog = void 0;
+exports.createActivityLog = createActivityLog;
+exports.getIplocation = getIplocation;
 // activityLog.ts
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
 // const prisma = new PrismaClient();
-function createActivityLog({ user_id, ip_address, activity_type, device_type, device_info, location }) {
-    return __awaiter(this, void 0, void 0, function* () {
+function createActivityLog(_a) {
+    return __awaiter(this, arguments, void 0, function* ({ user_id, ip_address, activity_type, device_type, device_info, location }) {
         try {
             const activityLog = yield prisma.activity_logs.create({
                 data: {
@@ -39,7 +40,6 @@ function createActivityLog({ user_id, ip_address, activity_type, device_type, de
         }
     });
 }
-exports.createActivityLog = createActivityLog;
 function getIplocation(ip) {
     return __awaiter(this, void 0, void 0, function* () {
         try {
@@ -58,5 +58,4 @@ function getIplocation(ip) {
         }
     });
 }
-exports.getIplocation = getIplocation;
 //# sourceMappingURL=activity.logs.js.map

@@ -32,29 +32,35 @@ const Create_Universal_Data = function (database_table_name, obJdata) {
 exports.Create_Universal_Data = Create_Universal_Data;
 const get_pair_data = function (pair_id, user_id) {
     return __awaiter(this, void 0, void 0, function* () {
-        const sql = `SELECT 
-  cp.id,
-  cp.min_base_qty,
-  cp.max_base_qty,
-  cp.min_quote_qty,
-  cp.max_quote_qty,
-  cp.quantity_decimal AS qty_decimal,
-  cp.price_decimal AS price_decimal,
-  cp.trade_fee AS trade_fee,
-  b1.current_balance AS base_asset_balance,
-  b2.current_balance AS quote_asset_balance
-FROM 
-  crypto_pair cp
-  LEFT JOIN balances b1 ON cp.base_asset_id COLLATE utf8mb4_general_ci = b1.currency_id COLLATE utf8mb4_general_ci AND b1.user_id = ?
-  LEFT JOIN balances b2 ON cp.quote_asset_id COLLATE utf8mb4_general_ci = b2.currency_id COLLATE utf8mb4_general_ci AND b2.user_id = ?
-WHERE 
-  cp.id = ?;`;
+        const sql = `
+    SELECT 
+      cp.id,
+      cp.min_base_qty,
+      cp.max_base_qty,
+      cp.min_quote_qty,
+      cp.max_quote_qty,
+      cp.quantity_decimal AS qty_decimal,
+      cp.price_decimal AS price_decimal,
+      cp.trade_fee AS trade_fee,
+      b1.current_balance AS base_asset_balance,
+      b2.current_balance AS quote_asset_balance
+    FROM 
+      crypto_pair cp
+    LEFT JOIN balances b1 
+      ON cp.base_asset_id = b1.currency_id 
+      AND b1.user_id = $1
+    LEFT JOIN balances b2 
+      ON cp.quote_asset_id = b2.currency_id 
+      AND b2.user_id = $2
+    WHERE 
+      cp.id = $3;
+  `;
         try {
-            const result = yield db_connections_1.default.promise().query(sql, [user_id, user_id, pair_id]);
-            return result[0];
+            const result = yield db_connections_1.default.query(sql, [user_id, user_id, pair_id]);
+            return result.rows[0]; // in pg, results are in rows[]
         }
         catch (err) {
-            console.log(err);
+            console.error("❌ Error in get_pair_data:", err);
             throw err;
         }
     });

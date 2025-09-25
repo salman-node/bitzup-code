@@ -21,6 +21,7 @@ export const verifyUser = async (
     }
 
     const token = authorization.split(' ')[1];
+    console.log("Token extracted:", token); // Debug log to show the extracted token
 
     if (token === 'null' || token === '' || token === 'undefined') {
       // throw new Error('Something went wrong Please try again!!');

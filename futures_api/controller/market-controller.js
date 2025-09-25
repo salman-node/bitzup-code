@@ -367,6 +367,7 @@ function findMMR(riskTiers, positionSizeUSD) {
 
 export const estimateLiquidationPrice = async (req, resp) => {
     const { symbol, side, price, qty, leverage } = req.body;
+    console.log('estim', symbol, side, price, qty, leverage);
     try {
         const response = await client.getRiskLimit({
             category: 'linear',
@@ -375,6 +376,8 @@ export const estimateLiquidationPrice = async (req, resp) => {
 
         const positionValueUSD = price * qty;
         const MMR = findMMR(response.result.list, positionValueUSD);
+
+        console.log('mmr', MMR, positionValueUSD);
 
         const oneOverLeverage = 1 / leverage;
 

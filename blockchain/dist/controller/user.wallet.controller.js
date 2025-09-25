@@ -12,7 +12,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getAllCurrenciesSymbol = exports.getTradeHistory = exports.getTrades = exports.getSymbolFunds = exports.getUserWalletAddress = exports.getAllNetwork = exports.getDepositWithdrawList = exports.getAllCurrenciesBalance = exports.getAvgPriceOrder = exports.getBuySellFees = exports.getAllBuySellOrder = exports.formatDate = exports.generateRandomOrderId = exports.getCurrencyBalance = exports.getBuySellBalance = void 0;
+exports.getAllCurrenciesSymbol = exports.getTradeHistory = exports.getTrades = exports.getSymbolFunds = exports.getUserWalletAddress = exports.getAllNetwork = exports.getDepositWithdrawList = exports.getAllCurrenciesBalance = exports.getAvgPriceOrder = exports.getBuySellFees = exports.getAllBuySellOrder = exports.getCurrencyBalance = exports.getBuySellBalance = void 0;
+exports.generateRandomOrderId = generateRandomOrderId;
+exports.formatDate = formatDate;
 const axios_1 = __importDefault(require("axios"));
 const dotenv_1 = __importDefault(require("dotenv"));
 // import winston from "winston";
@@ -120,7 +122,6 @@ function generateRandomOrderId() {
     const randomPart = Math.floor(Math.random() * 1000000);
     return `${timestamp}${randomPart}`;
 }
-exports.generateRandomOrderId = generateRandomOrderId;
 // Function to convert Unix timestamp to yyyy-mm-dd hh-mm-ss format
 function formatDate(timestamp) {
     const date = new Date(Number(timestamp)); // Convert to Date
@@ -134,7 +135,6 @@ function formatDate(timestamp) {
     const ss = String(istDate.getSeconds()).padStart(2, "0");
     return `${yyyy}-${mm}-${dd} ${hh}:${min}:${ss}`;
 }
-exports.formatDate = formatDate;
 ;
 /*----- Get All Buy Sell Order -------*/
 const getAllBuySellOrder = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
@@ -474,7 +474,7 @@ function generateXrpMemoTag() {
     return memoTag;
 }
 const getUserWalletAddress = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    var _c;
+    var _a;
     try {
         const { user_id } = req.body.user || {};
         const { evm_compatible, chain_id } = req.body;
@@ -556,7 +556,7 @@ const getUserWalletAddress = (req, res) => __awaiter(void 0, void 0, void 0, fun
         console.log("body", body);
         const response = yield axios_1.default.post(url, body, { headers });
         console.log("reponse", response.data);
-        if (((_c = response === null || response === void 0 ? void 0 : response.data) === null || _c === void 0 ? void 0 : _c.success) == "1") {
+        if (((_a = response === null || response === void 0 ? void 0 : response.data) === null || _a === void 0 ? void 0 : _a.success) == "1") {
             const newWallet = yield prisma.user_wallet.create({
                 data: {
                     user_id: user_id,
@@ -582,7 +582,7 @@ const getUserWalletAddress = (req, res) => __awaiter(void 0, void 0, void 0, fun
 });
 exports.getUserWalletAddress = getUserWalletAddress;
 const getSymbolFunds = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    var _d, _e, _f, _g;
+    var _a, _b, _c, _d;
     const { user_id: user_id } = req.body.user;
     const { currency_id } = req.body;
     try {
@@ -611,8 +611,8 @@ const getSymbolFunds = (req, res) => __awaiter(void 0, void 0, void 0, function*
             },
         });
         const data = {
-            available: (_e = (_d = currencyData[0]) === null || _d === void 0 ? void 0 : _d.current_balance) !== null && _e !== void 0 ? _e : 0.0,
-            unavailable: (_g = (_f = currencyData[0]) === null || _f === void 0 ? void 0 : _f.locked_balance) !== null && _g !== void 0 ? _g : 0.0,
+            available: (_b = (_a = currencyData[0]) === null || _a === void 0 ? void 0 : _a.current_balance) !== null && _b !== void 0 ? _b : 0.0,
+            unavailable: (_d = (_c = currencyData[0]) === null || _c === void 0 ? void 0 : _c.locked_balance) !== null && _d !== void 0 ? _d : 0.0,
         };
         return res.status(200).json({
             status: "1",
@@ -696,7 +696,7 @@ const getTradeHistory = (req, res) => __awaiter(void 0, void 0, void 0, function
                 symbol: trade.symbol,
                 type: trade.type,
                 price: trade.usdt_price,
-                executed: trade.quantity,
+                executed: trade.quantity, // how much filled
                 fees: trade.fees,
                 role: "--",
                 sor: "--",
