@@ -409,12 +409,14 @@ export const getFeeRate = async (req, resp) => {
             symbol: symbol.toUpperCase(),
         });
 
+        console.log('feerate', response);
+
         return resp.status(200).json({
             status: "1",
             data: response,
         });
     } catch (error) {
-        console.error('Error fetching Order Book:', error);
+        console.error('Error fetching Fee Rate:', error);
         return resp.status(500).json({
             status: "3",
             message: "An unexpected error occurred.",

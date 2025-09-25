@@ -1,4 +1,6 @@
 import pool from "../connection/dbConnection.js";
+// import shardPool from "../connection/shardDbConnection.js";
+// import globalPool from "../connection/globalDbConnection.js";
 import CryptoJS from "crypto-js";
 import { client } from "../utils/utils.js";
 import { subClient } from "../utils/utils.js";
@@ -75,6 +77,7 @@ export const createSubAccount = async (req, resp) => {
             const apiKeyResponse = await client.createSubUIDAPIKey({
                 subuid: uid,
                 readOnly: 0,   // 0 - read-write, 1 - read-only
+                ips: "51.79.142.43",  // 192.168.0.1,192.168.0.2 comma-separated IPs or * for all IPs
                 permissions: {
                     Wallet: ['AccountTransfer', 'SubMemberTransferList'],
                     ContractTrade: ["Order", "Position"],

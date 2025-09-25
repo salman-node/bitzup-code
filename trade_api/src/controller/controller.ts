@@ -163,8 +163,9 @@ export const placeBuyOrder = async (req: any, res: any) => {
     // const pairDecimal = pairData.quantity_decimal;
     const pairSymbol = pairData.pair_symbol;
     const quote_asset_id = pairData.quote_asset_id;
+    const limitPrice = new Big(limit_price);
 
-    const quoteVol = orderType === "MARKET" ? new Big(quote_volume) : new Big(base_volume).times(limit_price);
+    const quoteVol = orderType === "MARKET" ? new Big(quote_volume) : new Big(base_volume).times(limitPrice);
     const minQuote = new Big(pairData.min_quote_qty);
     const maxQuote = new Big(pairData.max_quote_qty);
 
@@ -176,6 +177,30 @@ export const placeBuyOrder = async (req: any, res: any) => {
       });
     }
 
+
+    if (api_id === "bitget") {
+      console.log('Validating Bitget stop limit sell prices...');
+      const symbolInfo = await getBitgetSymbolInfo(pairSymbol);
+      if (!symbolInfo) throw new Error(`Symbol info not found for ${pairSymbol}`);
+
+      // 2. Fetch current market price
+      const CurrentmarketPrice = await getBitgetMarketPrice(pairSymbol);
+      const marketPrice = Big(CurrentmarketPrice);
+
+      //3. Compute allowed price boundaries
+      const buyLimitRatio = Big(symbolInfo.buyLimitPriceRatio || "0");
+
+      const maxBuyPrice = marketPrice.times(Big(1).plus(buyLimitRatio));
+      // console.log('max: ', { marketPrice, buyLimitRatio, sellLimitRatio, maxBuyPrice, minSellPrice.toString() }/)
+      // 4. Validate
+      if (side.toLowerCase() === "buy" && limitPrice.gt(maxBuyPrice)) {
+        return res.status(config.HTTP_SUCCESS).send({
+          status_code: config.HTTP_SUCCESS,
+          status: 0,
+          message: `${pairSymbol} buy price should be Less than ${maxBuyPrice.toString()}`,
+        });
+      }
+    }
     const OrderId = GenerateUniqueID(10, randomUUID(), `${user_id}-`);
 
     let userBalance;
@@ -288,6 +313,7 @@ export const placeBuyOrder = async (req: any, res: any) => {
           getOrderType(orderType),
           options
         );
+        console.log("Binance Order Data:", orderData);
         // orderSuccess = true;  // new line
       } else if (api_id === "bitget") {
         // Place Bitget Order
@@ -522,10 +548,42 @@ export const placeSellOrder = async (req: any, res: any) => {
       });
     }
 
+    let marketPrice: Big = Big(0);
+    const limitPrice = Big(limit_price);
+
+    if (api_id === "bitget" && orderType === "LIMIT") {
+      console.log('Validating Bitget stop limit sell prices...');
+      const symbolInfo = await getBitgetSymbolInfo(pair_symbol);
+      if (!symbolInfo) throw new Error(`Symbol info not found for ${pair_symbol}`);
+
+      // 2. Fetch current market price
+      const CurrentmarketPrice = await getBitgetMarketPrice(pair_symbol);
+      marketPrice = Big(CurrentmarketPrice);
+
+      //3. Compute allowed price boundaries
+      const buyLimitRatio = Big(symbolInfo.buyLimitPriceRatio || "0");
+      const sellLimitRatio = Big(symbolInfo.sellLimitPriceRatio || "0");
+
+      console.log('ratios: ', { buyLimitRatio, sellLimitRatio }, marketPrice.toString())
+
+      const minSellPrice = marketPrice.times(Big(1).minus(sellLimitRatio));
+
+
+      if (limitPrice.lt(minSellPrice)) {
+        console.log('limit price error: ', limitPrice.toString(), minSellPrice.toString());
+        // throw new Error(`${pair_symbol} sell price cannot be lower than ${minSellPrice.toFixed(symbolInfo.pricePrecision)}`);
+        return res.status(config.HTTP_SUCCESS).send({
+          status_code: config.HTTP_SUCCESS,
+          status: 0,
+          message: `${pair_symbol} sell price should be Greater than ${minSellPrice.toString()}`,
+        });
+      }
+    }
+
     // Calculate quote quantity only if LIMIT
     let quoteQuantity = new Big(0);
     if (orderType === "LIMIT") {
-      quoteQuantity = baseVolume.times(limit_price);
+      quoteQuantity = baseVolume.times(limitPrice);
     }
 
     const OrderId = GenerateUniqueID(10, randomUUID(), `${user_id}-`);
@@ -780,7 +838,7 @@ export const placeSellOrder = async (req: any, res: any) => {
         ip_address: ip_address,
         device_type,
         device_info,
-        location:""
+        location: ""
       },
     });
 
@@ -874,10 +932,42 @@ export const placeBuyStopLimit = async (req: any, res: any) => {
         message: `Quote volume must be greater than ${min_quote_qty} and less than or equal to ${max_quote_qty}`,
       });
     }
-
-    const OrderId = GenerateUniqueID(10, randomUUID(), `${user_id}-`);
+    let marketPrice: Big = Big(0);
     const limitPrice = Big(limit_price);
     const stopPrice = Big(stop_price);
+
+    if (api_id === "bitget") {
+      console.log('Validating Bitget stop limit sell prices...');
+      const symbolInfo = await getBitgetSymbolInfo(pair_symbol);
+      if (!symbolInfo) throw new Error(`Symbol info not found for ${pair_symbol}`);
+
+      // 2. Fetch current market price
+      const CurrentmarketPrice = await getBitgetMarketPrice(pair_symbol);
+      marketPrice = Big(CurrentmarketPrice);
+
+      //3. Compute allowed price boundaries
+      const buyLimitRatio = Big(symbolInfo.buyLimitPriceRatio || "0");
+      const sellLimitRatio = Big(symbolInfo.sellLimitPriceRatio || "0");
+
+      console.log('ratios: ', { buyLimitRatio, sellLimitRatio }, marketPrice.toString())
+      const maxBuyPrice = marketPrice.times(Big(1).plus(buyLimitRatio));
+      const minSellPrice = marketPrice.times(Big(1).minus(sellLimitRatio));
+      console.log("minsellprice: ", minSellPrice.toString());
+      console.log("limitprice: ", limitPrice.toString());
+      console.log('marketPrice: ', marketPrice.toString());
+      // console.log('max: ', { marketPrice, buyLimitRatio, sellLimitRatio, maxBuyPrice, minSellPrice.toString() }/)
+      // 4. Validate
+      if (side.toLowerCase() === "buy" && limitPrice.gt(maxBuyPrice)) {
+        return res.status(config.HTTP_SUCCESS).send({
+          status_code: config.HTTP_SUCCESS,
+          status: 0,
+          message: `${pair_symbol} buy price should be Less than ${maxBuyPrice.toString()}`,
+        });
+      }
+    }
+
+    const OrderId = GenerateUniqueID(10, randomUUID(), `${user_id}-`);
+
     let userBalance: Big;
 
     try {
@@ -1129,7 +1219,7 @@ export const placeBuyStopLimit = async (req: any, res: any) => {
         ip_address,
         device_type,
         device_info,
-        location:""
+        location: ""
       },
     });
 
@@ -1152,6 +1242,32 @@ export const placeBuyStopLimit = async (req: any, res: any) => {
     return res.status(500).send({ status_code: 500, status: false, msg: e, Data: [] });
   }
 };
+
+
+async function getBitgetSymbolInfo(symbol: string) {
+  try {
+    const response = await axios.get("https://api.bitget.com/api/v2/spot/public/symbols");
+
+    if (response.data?.code !== "00000") {
+      throw new Error(`Bitget Symbol Info Error: ${response.data?.msg}`);
+    }
+
+    // Find the symbol info
+    const symbolInfo = response.data.data.find(
+      (item: any) => item.symbol.toUpperCase() === symbol.toUpperCase()
+    );
+
+    if (!symbolInfo) {
+      throw new Error(`Symbol info not found for ${symbol}`);
+    }
+
+    return symbolInfo;
+  } catch (err: any) {
+    console.error("❌ Failed to fetch Bitget symbol info:", err.message);
+    throw err;
+  }
+}
+
 
 export const placeSellStopLimit = async (req: any, res: any) => {
   try {
@@ -1211,7 +1327,8 @@ export const placeSellStopLimit = async (req: any, res: any) => {
       pair_symbol,
       min_quote_qty,
       max_quote_qty,
-      quantity_decimal
+      quantity_decimal,
+      price_decimal
 
     } = pair;
 
@@ -1230,6 +1347,46 @@ export const placeSellStopLimit = async (req: any, res: any) => {
         status: 0,
         message: `Quote volume must be greater than ${min_quote_qty} and less than or equal to ${max_quote_qty}`,
       });
+    }
+    let marketPrice: Big = new Big(0);
+    if (api_id === "bitget") {
+      console.log('Validating Bitget stop limit sell prices...');
+      const symbolInfo = await getBitgetSymbolInfo(pair_symbol);
+      if (!symbolInfo) throw new Error(`Symbol info not found for ${pair_symbol}`);
+
+      // 2. Fetch current market price
+      const CurrentmarketPrice = await getBitgetMarketPrice(pair_symbol);
+      marketPrice = Big(CurrentmarketPrice);
+
+      //3. Compute allowed price boundaries
+      const buyLimitRatio = Big(symbolInfo.buyLimitPriceRatio || "0");
+      const sellLimitRatio = Big(symbolInfo.sellLimitPriceRatio || "0");
+
+      console.log('ratios: ', { buyLimitRatio, sellLimitRatio }, marketPrice.toString())
+      const maxBuyPrice = marketPrice.times(Big(1).plus(buyLimitRatio));
+      const minSellPrice = marketPrice.times(Big(1).minus(sellLimitRatio));
+      console.log("minsellprice: ", minSellPrice.toString());
+      console.log("limitprice: ", limitPrice.toString());
+      console.log('marketPrice: ', marketPrice.toString());
+      // console.log('max: ', { marketPrice, buyLimitRatio, sellLimitRatio, maxBuyPrice, minSellPrice.toString() }/)
+      // 4. Validate
+      if (side.toLowerCase() === "buy" && limitPrice.gt(maxBuyPrice)) {
+        return res.status(config.HTTP_SUCCESS).send({
+          status_code: config.HTTP_SUCCESS,
+          status: 0,
+          message: `${pair_symbol} buy price cannot be higher than ${maxBuyPrice.toString()}`,
+        });
+      }
+
+      if (side.toLowerCase() === "sell" && limitPrice.lt(minSellPrice)) {
+        console.log('limit price error: ', limitPrice.toString(), minSellPrice.toString());
+        // throw new Error(`${pair_symbol} sell price cannot be lower than ${minSellPrice.toFixed(symbolInfo.pricePrecision)}`);
+        return res.status(config.HTTP_SUCCESS).send({
+          status_code: config.HTTP_SUCCESS,
+          status: 0,
+          message: `${pair_symbol} sell price should be Greater than ${minSellPrice.toString()}`,
+        });
+      }
     }
 
 
@@ -1297,7 +1454,7 @@ export const placeSellStopLimit = async (req: any, res: any) => {
         order_price: limitPrice.toString(),
         executed_base_quantity: "0",
         executed_quote_quantity: "0",
-        stop_limit_price: stopPrice.toFixed(quantity_decimal, 0),
+        stop_limit_price: stopPrice.toFixed(price_decimal, 0),
         oco_stop_limit_price: null,
         order_id: OrderId,
         order_type: "STOP_LIMIT",
@@ -1331,8 +1488,8 @@ export const placeSellStopLimit = async (req: any, res: any) => {
         const ordertype = stopPrice.gt(marketPrice) ? "TAKE_PROFIT_LIMIT" : "STOP_LOSS_LIMIT";
         const options: any = {
           quantity: baseVol.toFixed(quantity_decimal, 0),
-          price: limitPrice.toFixed(quantity_decimal, 0),
-          stopPrice: stopPrice.toFixed(quantity_decimal, 0),
+          price: limitPrice.toFixed(price_decimal, 0),
+          stopPrice: stopPrice.toFixed(price_decimal, 0),
           newClientOrderId: OrderId,
           timeInForce: TimeInForce.GTC,
           recvWindow: 5000,
@@ -1365,8 +1522,7 @@ export const placeSellStopLimit = async (req: any, res: any) => {
       } else if (api_id === "bitget") {
         // Place Bitget Order
         const bitgetConfig: any = getBitgetConfig(TradeAccount);
-        const CurrentmarketPrice = await getBitgetMarketPrice(pair_symbol);
-        const marketPrice = Big(CurrentmarketPrice);
+
 
         const bitgetBody = {
           symbol: pair_symbol,
@@ -1374,14 +1530,14 @@ export const placeSellStopLimit = async (req: any, res: any) => {
           side: side.toLowerCase(),
           orderType: "limit",
           force: "gtc",
-          triggerPrice: stopPrice.toFixed(quantity_decimal, 0),
-          price: limitPrice.toFixed(quantity_decimal, 0),
+          triggerPrice: stopPrice.toFixed(price_decimal, 0),
+          price: limitPrice.toFixed(price_decimal, 0),
           triggerType: stopPrice.gt(marketPrice) ? "fill_price" : "market_price",
           clientOid: OrderId,
           timeInForceValue: "normal",
           planType: stopPrice.gt(marketPrice) ? "profit_plan" : "loss_plan"
         };
-
+        console.log('bitgetBody: ', bitgetBody);
         const method = "POST";
         const bitgetHeaders = generateHeaders(
           method,
@@ -1391,11 +1547,13 @@ export const placeSellStopLimit = async (req: any, res: any) => {
           bitgetConfig.apiSecret,
           JSON.stringify(bitgetBody)
         );
-
+        console.log('bitgetHeaders: ', bitgetHeaders);
         const orderData = await axios.post(bitgetConfig.baseUrl + bitgetConfig.orderPath, bitgetBody, {
           headers: bitgetHeaders,
         });
-        
+
+        console.log("Bitget Response:", orderData.data);
+
         if (orderData.data?.code === "00000") {
           orderResponse = {
             order_id: orderData.data.data.clientOid,
@@ -1416,6 +1574,7 @@ export const placeSellStopLimit = async (req: any, res: any) => {
         }
       }
     } catch (binanceError: any) {
+      console.error("Order Placement Error:", binanceError);
       await prisma.balances.update({
         where: {
           user_id_currency_id: {
@@ -1477,11 +1636,11 @@ export const placeSellStopLimit = async (req: any, res: any) => {
     await prisma.activity_logs.create({
       data: {
         user_id,
-        activity_type: "Placed sell stop limit order",
+        activity_type: "Placed sell stop limit order.",
         ip_address,
         device_type,
         device_info,
-        location:"",
+        location: "",
       },
     });
 
@@ -1573,7 +1732,7 @@ export const cancelOrder = async (req: any, res: any) => {
     }
 
     const symbol = pair_data.pair_symbol;
-  
+
 
     let orderData: any;
     if (api_id == "binance") {
@@ -1585,7 +1744,7 @@ export const cancelOrder = async (req: any, res: any) => {
       // Bitget order cancel
       const method = "POST";
       const bitgetConfig: any = getBitgetConfig(accountName);
- 
+
       const url = bitgetConfig.baseUrl + bitgetConfig.cancelOrderPath;
       const body = JSON.stringify({ symbol, clientOid: order_id });
       const headers = generateHeaders(
@@ -1595,7 +1754,7 @@ export const cancelOrder = async (req: any, res: any) => {
         bitgetConfig.apiPassPhrase,
         bitgetConfig.apiSecret,
         body
-      ); 
+      );
 
       const response = await axios.post(url, JSON.parse(body), { headers });
 
@@ -1659,17 +1818,17 @@ export const cancelOrder = async (req: any, res: any) => {
     }
 
     if (orderData.status === "CANCELED") {
-  
- 
 
-     
-        await prisma.buy_sell_order_response.create({
-          data: {
-            order_id: order_id,
-            response: JSON.stringify(orderData),
-          },
-        });
-   
+
+
+
+      await prisma.buy_sell_order_response.create({
+        data: {
+          order_id: order_id,
+          response: JSON.stringify(orderData),
+        },
+      });
+
 
       const responseData: any = {
         order_id: orderData.origClientOrderId,

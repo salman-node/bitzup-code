@@ -395,7 +395,7 @@ export const validateGetOpenOrders = (req, res, next) => {
             }),
         order_type: Joi.string()
             .required()
-            .valid("order", "tpslOrder", "trailingStop")
+            .valid("all","order", "tpslOrder", "trailingStop")
             .messages({
                 'string.base': 'order type must be a string.',
                 'string.empty': 'order type cannot be empty.',
